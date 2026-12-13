@@ -349,6 +349,15 @@ img,svg{display:block}
 .app-sub{font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);margin-top:4px}
 .app-rule{border:0;border-top:1px solid var(--rule-2);margin:0}
 .app-desc{font-size:13.5px;line-height:1.9;color:var(--ink-2);flex:1}
+.app-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.app-dl{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
+  background:var(--accent);color:#fff;font:600 13px/1 var(--sans);text-decoration:none;
+  transition:filter .25s var(--ease),transform .25s var(--ease);
+}
+.app-dl:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.app-size{font:500 11.5px/1.6 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.app-size a{color:var(--accent)}
 
 /* 提示条 */
 .hintbar{
@@ -725,7 +734,7 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
     </div>
     <nav class="side-nav">
       <button class="side-item" data-nav="home"><span class="no">01</span>首页</button>
-      <button class="side-item" data-nav="app"><span class="no">02</span>应用内测</button>
+      <button class="side-item" data-nav="app"><span class="no">02</span>应用下载</button>
       <button class="side-item" data-nav="web"><span class="no">03</span>页面在线</button>
       <button class="side-item" data-nav="repos"><span class="no">04</span>公开仓库</button>
       <button class="side-item" data-nav="settings"><span class="no">05</span>设置</button>
@@ -762,7 +771,7 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
       <div class="stats reveal">
         <div class="stat"><b>09</b><span>公开仓库</span></div>
         <div class="stat"><b>04</b><span>页面在线</span></div>
-        <div class="stat"><b>02</b><span>应用内测</span></div>
+        <div class="stat"><b>02</b><span>应用下载</span></div>
         <p class="stats-note">数字手工维护 · 明细见 <a data-nav="repos">仓库</a> 与 <a data-nav="app">APP</a></p>
       </div>
 
@@ -787,18 +796,18 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
     <section class="view" id="view-app" aria-label="APP" hidden>
       <div class="page-head">
         <p class="kicker">APPS · ANDROID</p>
-        <h1 class="page-title"><span class="idx">02</span>应用内测</h1>
-        <p class="page-lead">两个安卓应用还在内测，暂时不开放下载。稳定之后会放在这里。</p>
+        <h1 class="page-title"><span class="idx">02</span>应用下载</h1>
+        <p class="page-lead">六级题库已开放下载，安装包内置听力音频，装好断网也能刷题。</p>
       </div>
 
       <div class="app-grid reveal" id="app-list"></div>
 
       <div class="hintbar reveal">
         <div>
-          <h2>还没有发布。</h2>
-          <p>下载页保持留白，是因为不想放一个半成品让人装。等版本号稳定、崩溃率降下来，再开这个口子。</p>
+          <h2>装之前先看这里。</h2>
+          <p>六级题库 v1.1 约 242 MB，体积几乎全是音频，手机请留够空间；下载后在文件管理器里点开安装，系统会提示「未知来源」，允许一次即可。和 v1.0 同一个签名，可以直接覆盖升级，答题记录不会丢。</p>
         </div>
-        <span class="badge"><i class="dot" aria-hidden="true"></i>COMING SOON</span>
+        <span class="badge"><i class="dot" aria-hidden="true"></i>ANDROID 5.1+</span>
       </div>
     </section>
 
@@ -995,17 +1004,23 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
   const LIVE = PROJECTS.filter(p => p.state === "live");
 
   const NOTICES = [
-    { date:"2026.12.04", tag:"整理", key:"new",
+    { date:"2026.12.13", tag:"更新", key:"new",
+      text:"<b>六级题库 APP 上线。</b>v1.1 装进手机，33 套听力音频一起带上，断网也能听。下载在 APP 栏，网页版照旧可用。" },
+    { date:"2026.12.13", tag:"更新", key:"new",
+      text:"<b>六级题库网页版能听听力了。</b>33 套真题音频直接内嵌在页面里，打开试卷点播放即可。" },
+    { date:"2026.12.04", tag:"整理", key:"",
       text:"<b>清掉了一批旧仓库。</b>听力页、行情页、五子棋跟着仓库一起下线，网页栏现在只剩能打开的三个。" },
-    { date:"2026.12.04", tag:"更新", key:"new",
+    { date:"2026.12.04", tag:"更新", key:"",
       text:"<b>首页重做。</b>导航新增 APP 一栏，作品按项目分色，首页加了这块公告栏。" },
-    { date:"2026.12.01", tag:"说明", key:"",
-      text:"<b>APP 暂不提供下载。</b>仓库里有包，但还没到能放出来让人装的程度。" },
     { date:"2026.11.20", tag:"修复", key:"",
       text:"<b>仓库描述乱码已清掉。</b>之前有几条中文显示成问号，现在读了接口后统一清洗。" }
   ];
 
   const APPS = [
+    { name:"六级题库", desc:"59 套六级真题，55 题自动判分，33 套听力音频离线可听", status:"可下载", plat:"Android 5.1+", ver:"v1.1",
+      size:"242 MB", mark:"六",
+      url:"https://github.com/1rc2/6test/releases/download/v1.1/cet6-v1.1.apk",
+      note:"https://github.com/1rc2/6test/releases/tag/v1.1" },
     { name:"数据库管理系统", desc:"建表、查询、改数据，装在手机上用", status:"内测", plat:"Android", ver:"v1.1.9", mark:"库" },
     { name:"代码工具", desc:"随手写段 Python / C / C++ 跑一跑", status:"内测", plat:"Android", ver:"v1.0.1", mark:"码" }
   ];
@@ -1164,18 +1179,25 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
   function renderAppList(){
     const el = $("#app-list");
     if(!el) return;
-    el.innerHTML = APPS.map(a =>
-      '<article class="app-card">' +
+    el.innerHTML = APPS.map(a => {
+      const pill = a.url ? '<span class="pill is-on"><i class="dot"></i>可下载</span>'
+                         : '<span class="pill is-beta"><i class="dot"></i>' + esc(a.status) + '</span>';
+      const foot = a.url
+        ? '<div class="app-foot"><a class="app-dl" href="' + esc(a.url) + '" download rel="noopener">下载 APK · ' + esc(a.ver) + '</a>' +
+          '<span class="app-size">' + esc(a.size) + (a.note ? ' · <a href="' + esc(a.note) + '" target="_blank" rel="noopener">更新说明</a>' : '') + '</span></div>'
+        : '';
+      return '<article class="app-card">' +
         '<div class="app-head">' +
           '<span class="app-tile" aria-hidden="true">' + esc(a.mark) + '</span>' +
           '<div class="app-id"><div class="app-name">' + esc(a.name) + '</div>' +
           '<div class="app-sub">' + esc(a.plat) + ' · ' + esc(a.ver) + '</div></div>' +
-          '<span class="pill is-beta"><i class="dot"></i>' + esc(a.status) + '</span>' +
+          pill +
         '</div>' +
         '<hr class="app-rule">' +
         '<p class="app-desc">' + esc(a.desc) + '</p>' +
-      '</article>'
-    ).join("");
+        foot +
+      '</article>';
+    }).join("");
   }
 
   /* ==========================================================
@@ -1615,7 +1637,7 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
 
   const NAV_TEXT = {
     home:["首页","公告与作品"],
-    app:["APP","安卓内测清单"],
+    app:["APP","安卓下载"],
     web:["网页","能打开的页面"],
     repos:["仓库","实时读 GitHub"],
     settings:["设置","动效与缓存"],

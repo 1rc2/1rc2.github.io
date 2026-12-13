@@ -644,7 +644,9 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
   .notice-layout{grid-template-columns:minmax(0,1fr) 300px}
   .notice-toc{display:none}
   .web-layout{grid-template-columns:1fr}
-  .pv{position:static}
+  /* 单列后预览卡不再受右栏宽度约束，需显式限宽居中，避免整宽拉伸 */
+  .pv{position:static;width:100%;max-width:480px;margin:8px auto 0}
+  .pv-body{height:auto;aspect-ratio:16/10}
   .repo-layout{grid-template-columns:1fr}
   .repo-rail{position:static;flex-direction:row;flex-wrap:wrap}
   .repo-rail button{width:auto}

@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.6.0",
-  "versionCode": 600,
+  "versionName": "0.7.0",
+  "versionCode": 700,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk",
-  "size": 66550494,
-  "sha1": "88624c72a7b43e83b70364f1061ecf683536157a",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk",
+  "size": 67157190,
+  "sha1": "6e0002d8ff6bf36732df0d4d91261b3fa81b2dd5",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk",
-      "size": 24206851,
-      "sha1": "79496284ac33ae024488c105ca50e11dd86d1b4b",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk",
+      "size": 24403947,
+      "sha1": "9dc56718fb88b826b029ad1d79784321229e9e59",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk",
-      "size": 22547789,
-      "sha1": "a494c4e5e0ae3ac842061eabcdd4aa7d22b2ebab",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk",
+      "size": 22761269,
+      "sha1": "584d01bcde014c57eb414adb7f87354155f15ccf",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk",
-      "size": 25639210,
-      "sha1": "b85ab057f38dd5f0cbe0e0df520cf07594a81406",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk",
+      "size": 25836306,
+      "sha1": "44119bc7ab7dda08d3adecedd43d15457d494d93",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk"
       ]
     }
   ],
-  "notes": "0.6.0 测试版（可直接覆盖 0.5.0 安装）\n\n- 反馈改为三档：【认识】【模糊】【忘记】。作答时长只用于预选高亮，不再直接决定 q；同一个词多次出现取最差档结算。\n- 题池六类：英文选释义、看义选词、听音选义、单词拼写、听音拼写、判断对错；判断题锁定，拼写全关时兜底；旧「听音选词」下线。\n- 新增「学习偏好」面板：口音 / 自动发音 / 语速 / 听音总开关、五类题型开关、拼写范围与提示、选项数 3/4、词序。\n- 计划页新增积压提示与「今天只复习」开关（只影响当天，次日自动恢复），并显示预计题量与时长。\n- 数据库升级到 schema v10：新增 app_settings 偏好表；review_log 补 rating / q_value / used_hint / ladder_index，旧记录 rating 为空，统计页注明「从 0.6 起统计」。\n- 保留 0.5 的重复阶梯、每词每日一次结算、按题进度与 400 题整词截断。\n\n安装说明：debug 证书签名，Android 7.0+（minSdk 24）。可直接覆盖 0.5.0 安装，学习数据保留（升级前自动备份",
+  "notes": "0.7.0 测试版（可直接覆盖 0.6.x 安装）\n\n- 底部新增「AI」tab：四态状态（未配置 / 缺 Key / Key 读取失败 / 已配置）+ 对话、阅读测试两个入口。\n- AI 对话：流式渲染、停止保留、重试替换、新会话确认、单条复制、4000 字上限、最近 20 条上下文、词条引用 chip。\n- AI 阅读测试：5/8/10/15/20 词、三档难度、6 项客户端校验、证据句高亮；只写阅读测试记录。\n- 计划改为移出/重新加入：进度、错词、统计保留，可在词书库重新加入接着学。\n- 返回未保存内容给确认；schema v11。\n- debug 证书签名，Android 7.0+（minSdk 24），可直接覆盖 0.6.x。\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-18T16:11:27+08:00"
+  "publishedAt": "2026-12-18T18:48:43+08:00"
 }

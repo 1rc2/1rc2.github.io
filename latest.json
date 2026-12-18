@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "versionName": "0.3.0",
-  "versionCode": 300,
-  "minSupportedCode": 100,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.3.0/app-release.apk",
-  "size": 66156910,
-  "sha1": "7db824bb7448e468e48207494b72b647e417a305",
-  "notes": "1. AI 服务商配置真正可用（5 个预设、Key 只进安全存储、10 类错误文案）\n2. 修复学习日边界、错词本跨日规则、重复作答、统计口径等逻辑问题\n3. 新增应用内更新（sha1 校验 + 安装器降级浏览器）\n4. 新增每日提醒（普通通知 / 闹钟，权限降级与重启恢复）",
-  "minOs": "Android 7.0+",
+  "versionName": "0.4.0",
+  "versionCode": 400,
+  "minSupportedCode": 300,
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.0/app-release.apk",
+  "size": 66632254,
+  "sha1": "0f79999c71f8a35bed65828f3bb4d1f7493f10ba",
+  "notes": "1. 新增拼写题与题型阶梯，新词当天回炉再考一次\n2. 新增发音设置（自动朗读 / 语速 / 美音英音）\n3. 新增 Anki TSV 导出、每日自动备份与从备份恢复\n4. 新增每日复习上限与积压保护、顽固错词提示\n5. 修复回炉覆盖 SM-2 调度、备份恢复无校验、开机重复提醒等",
+  "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-17T22:50:00+08:00"
+  "publishedAt": "2026-12-18T12:40:00+08:00"
 }

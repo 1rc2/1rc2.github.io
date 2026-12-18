@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.4.2",
-  "versionCode": 402,
+  "versionName": "0.6.0",
+  "versionCode": 600,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk",
-  "size": 66665106,
-  "sha1": "8d2042d30fd8bfab6b52b088c3966cbcec0e1787",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk",
+  "size": 66550494,
+  "sha1": "88624c72a7b43e83b70364f1061ecf683536157a",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk",
-      "size": 24272315,
-      "sha1": "7afe19739bee5dc6a5430ca1921ad9cc9e8dc682",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk",
+      "size": 24206851,
+      "sha1": "79496284ac33ae024488c105ca50e11dd86d1b4b",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk",
-      "size": 22596865,
-      "sha1": "1b555adc919eabb3042e84c57e92b953393a6b4a",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk",
+      "size": 22547789,
+      "sha1": "a494c4e5e0ae3ac842061eabcdd4aa7d22b2ebab",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk",
-      "size": 25639134,
-      "sha1": "88e4e973ff659c116fd1b458e9e670ae4a76cec5",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk",
+      "size": 25639210,
+      "sha1": "b85ab057f38dd5f0cbe0e0df520cf07594a81406",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.6.0/wordbook-0.6.0-x86_64.apk"
       ]
     }
   ],
-  "notes": "0.4.2：\n- 应用内更新支持按 CPU 架构分包，下载更快\n- 支持断点续传、自动换源与失败重试\n- 更新页显示实时速度、剩余时间，可暂停继续\n- 修复 0.4.1 部分机型更新检查异常\n",
+  "notes": "0.6.0 测试版（可直接覆盖 0.5.0 安装）\n\n- 反馈改为三档：【认识】【模糊】【忘记】。作答时长只用于预选高亮，不再直接决定 q；同一个词多次出现取最差档结算。\n- 题池六类：英文选释义、看义选词、听音选义、单词拼写、听音拼写、判断对错；判断题锁定，拼写全关时兜底；旧「听音选词」下线。\n- 新增「学习偏好」面板：口音 / 自动发音 / 语速 / 听音总开关、五类题型开关、拼写范围与提示、选项数 3/4、词序。\n- 计划页新增积压提示与「今天只复习」开关（只影响当天，次日自动恢复），并显示预计题量与时长。\n- 数据库升级到 schema v10：新增 app_settings 偏好表；review_log 补 rating / q_value / used_hint / ladder_index，旧记录 rating 为空，统计页注明「从 0.6 起统计」。\n- 保留 0.5 的重复阶梯、每词每日一次结算、按题进度与 400 题整词截断。\n\n安装说明：debug 证书签名，Android 7.0+（minSdk 24）。可直接覆盖 0.5.0 安装，学习数据保留（升级前自动备份",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-18T14:20:32+08:00"
+  "publishedAt": "2026-12-18T16:11:27+08:00"
 }

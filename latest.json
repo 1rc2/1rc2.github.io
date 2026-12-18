@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.7.0",
-  "versionCode": 700,
+  "versionName": "0.8.1",
+  "versionCode": 801,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk",
-  "size": 67157190,
-  "sha1": "6e0002d8ff6bf36732df0d4d91261b3fa81b2dd5",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1.apk",
+  "size": 67271882,
+  "sha1": "dd18686f33b9bb42f947bfbcbe5bc4ca46b42697",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk",
-      "size": 24403947,
-      "sha1": "9dc56718fb88b826b029ad1d79784321229e9e59",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-arm64-v8a.apk",
+      "size": 24469483,
+      "sha1": "409670e12116ed28b7e65bf86e98c27597e03d19",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-arm64-v8a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk",
-      "size": 22761269,
-      "sha1": "584d01bcde014c57eb414adb7f87354155f15ccf",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-armeabi-v7a.apk",
+      "size": 22810421,
+      "sha1": "c1a6cf203cacbea89a13fa7145b8c6f774d9341d",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-armeabi-v7a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-x86_64.apk",
       "size": 25836306,
-      "sha1": "44119bc7ab7dda08d3adecedd43d15457d494d93",
+      "sha1": "76e0f305ce78cf3e70dd6d3374db8ce8efd1e934",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.7.0/wordbook-0.7.0-x86_64.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.8.1/wordbook-0.8.1-x86_64.apk"
       ]
     }
   ],
-  "notes": "0.7.0 测试版（可直接覆盖 0.6.x 安装）\n\n- 底部新增「AI」tab：四态状态（未配置 / 缺 Key / Key 读取失败 / 已配置）+ 对话、阅读测试两个入口。\n- AI 对话：流式渲染、停止保留、重试替换、新会话确认、单条复制、4000 字上限、最近 20 条上下文、词条引用 chip。\n- AI 阅读测试：5/8/10/15/20 词、三档难度、6 项客户端校验、证据句高亮；只写阅读测试记录。\n- 计划改为移出/重新加入：进度、错词、统计保留，可在词书库重新加入接着学。\n- 返回未保存内容给确认；schema v11。\n- debug 证书签名，Android 7.0+（minSdk 24），可直接覆盖 0.6.x。\n",
+  "notes": "0.8.1 测试版（可直接覆盖 0.7.x 安装）\n\n- 导入支持长横线（≥10 或 —=*#）分单元、短虚线（3~9 的 -_~.）分小节，也支持 # 单元名 / ## 小节名 标题；分隔线不会变成词条。\n- 每词后都跟长线时按「词条分隔」忽略，不误切单元，预览会明确提示。\n- 词书详情按单元/小节分组折叠，显示每单元词数；学习顺序仍按文件先后，搜索与刷题不受影响。\n- TXT 导出保留 #/## 与分隔线，导出后可原样导回。\n- 刷题结算写库失败会保留这次结算，点「重试提交」可补写，不重复计也不丢调度。\n- 整库备份改用 #! 书名 做书籍分隔，重新导入不再把书名当单元标题。\n- 导入结果页可「撤销这次导入」，只软删除本批词，不碰原有词和复习记录。\n- 点每日提醒通知直达「计划」页。\n- TTS 引擎异常自动兜底，不再影响答题流程。\n- schema v12（旧库自动迁移，旧词条默认落到单单元）。\n- debug 证书签名，Android 7.0+（minSdk 24），可直接覆盖 0.7.x。\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-18T18:48:43+08:00"
+  "publishedAt": "2026-12-18T21:52:59+08:00"
 }

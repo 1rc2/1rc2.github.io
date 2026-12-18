@@ -1,14 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.4.0",
-  "versionCode": 400,
+  "versionName": "0.4.2",
+  "versionCode": 402,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.0/app-release.apk",
-  "size": 66632254,
-  "sha1": "0f79999c71f8a35bed65828f3bb4d1f7493f10ba",
-  "notes": "1. 新增拼写题与题型阶梯，新词当天回炉再考一次\n2. 新增发音设置（自动朗读 / 语速 / 美音英音）\n3. 新增 Anki TSV 导出、每日自动备份与从备份恢复\n4. 新增每日复习上限与积压保护、顽固错词提示\n5. 修复回炉覆盖 SM-2 调度、备份恢复无校验、开机重复提醒等",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk",
+  "size": 66665106,
+  "sha1": "8d2042d30fd8bfab6b52b088c3966cbcec0e1787",
+  "mirrors": [
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-release.apk"
+  ],
+  "variants": [
+    {
+      "abi": "arm64-v8a",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk",
+      "size": 24272315,
+      "sha1": "7afe19739bee5dc6a5430ca1921ad9cc9e8dc682",
+      "mirrors": [
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-arm64-v8a-release.apk"
+      ]
+    },
+    {
+      "abi": "armeabi-v7a",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk",
+      "size": 22596865,
+      "sha1": "1b555adc919eabb3042e84c57e92b953393a6b4a",
+      "mirrors": [
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-armeabi-v7a-release.apk"
+      ]
+    },
+    {
+      "abi": "x86_64",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk",
+      "size": 25639134,
+      "sha1": "88e4e973ff659c116fd1b458e9e670ae4a76cec5",
+      "mirrors": [
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.4.2/app-x86_64-release.apk"
+      ]
+    }
+  ],
+  "notes": "0.4.2：\n- 应用内更新支持按 CPU 架构分包，下载更快\n- 支持断点续传、自动换源与失败重试\n- 更新页显示实时速度、剩余时间，可暂停继续\n- 修复 0.4.1 部分机型更新检查异常\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-18T12:40:00+08:00"
+  "publishedAt": "2026-12-18T14:20:32+08:00"
 }

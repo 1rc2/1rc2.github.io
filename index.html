@@ -19,6 +19,8 @@
    首页
    ============================================================ */
 .hero{
+  display:grid;
+  gap:var(--s-6);
   padding:var(--s-8) 0 var(--s-7);
   border-bottom:1px solid var(--line);
 }
@@ -26,6 +28,25 @@
 .hero .display{max-width:15ch;font-size:clamp(2.5rem,1.5rem + 4.2vw,4.5rem)}
 .hero .lead{margin-top:var(--s-5);max-width:52ch}
 .hero .lead + .lead{margin-top:var(--s-2)}
+.hero-index{display:none}
+.hero-index .kicker{margin-bottom:var(--s-2)}
+.hero-index button{
+  display:grid;grid-template-columns:28px minmax(0,1fr) auto;
+  align-items:center;gap:var(--s-3);
+  width:100%;min-height:52px;
+  border-bottom:1px solid var(--line-2);
+  text-align:left;
+  font-size:var(--t-sm);font-weight:600;color:var(--ink-2);
+  transition:color var(--dur) var(--ease);
+}
+.hero-index button:hover{color:var(--accent-ink)}
+.hero-index .no{font:600 var(--t-micro)/1 var(--mono);color:var(--muted)}
+.hero-index .ar{color:var(--line-strong);font-size:13px;transition:transform var(--dur) var(--ease)}
+.hero-index button:hover .ar{transform:translate(2px,-2px);color:var(--accent)}
+@media (min-width:1000px){
+  .hero{grid-template-columns:minmax(0,1fr) 300px;align-items:end;gap:var(--s-8)}
+  .hero-index{display:grid;align-content:end;border-top:1px solid var(--line);padding-top:var(--s-3)}
+}
 .tag-row{
   display:flex;flex-wrap:wrap;gap:var(--s-2);
   margin-top:var(--s-5);padding:0;
@@ -545,17 +566,26 @@ body.no-scroll{overflow:hidden}
   <section class="view" id="view-home" aria-label="首页">
     <div class="wrap">
       <header class="hero">
-        <p class="kicker">个人开发 · 武汉</p>
-        <h1 class="display">把想法，跑起来。</h1>
-        <p class="lead">从前端页面到安卓应用，再到命令行工具，我在持续搭建属于自己的产品系统。</p>
-        <p class="lead">这里记录正在运行的项目、页面状态和还没做完的实验。</p>
-        <div class="tag-row">
-          <span class="tag is-on">个人开发</span>
-          <span class="tag">页面工具</span>
-          <span class="tag">安卓应用</span>
-          <span class="tag">命令行脚本</span>
+        <div class="hero-copy">
+          <p class="kicker">个人开发 · 武汉</p>
+          <h1 class="display">把想法，跑起来。</h1>
+          <p class="lead">从前端页面到安卓应用，再到命令行工具，我在持续搭建属于自己的产品系统。</p>
+          <p class="lead">这里记录正在运行的项目、页面状态和还没做完的实验。</p>
+          <div class="tag-row">
+            <span class="tag is-on">个人开发</span>
+            <span class="tag">页面工具</span>
+            <span class="tag">安卓应用</span>
+            <span class="tag">命令行脚本</span>
+          </div>
+          <p class="hero-meta"><span>武汉 · 中国</span><span aria-hidden="true">/</span><span>更新于 2026.12</span></p>
         </div>
-        <p class="hero-meta"><span>武汉 · 中国</span><span aria-hidden="true">/</span><span>更新于 2026.12</span></p>
+        <nav class="hero-index" aria-label="站点索引">
+          <p class="kicker">INDEX · 目录</p>
+          <button data-nav="app"><span class="no">02</span><span>应用下载</span><span class="ar" aria-hidden="true">↗</span></button>
+          <button data-nav="web"><span class="no">03</span><span>页面在线</span><span class="ar" aria-hidden="true">↗</span></button>
+          <button data-nav="repos"><span class="no">04</span><span>公开仓库</span><span class="ar" aria-hidden="true">↗</span></button>
+          <button data-nav="about"><span class="no">06</span><span>我的</span><span class="ar" aria-hidden="true">↗</span></button>
+        </nav>
       </header>
 
       <div class="stats reveal">

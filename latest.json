@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.10.0",
-  "versionCode": 1000,
+  "versionName": "0.14.0",
+  "versionCode": 1400,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0.apk",
-  "size": 87763854,
-  "sha1": "f2db935a2c4ad6a402347cfd57a721d97b3c40f9",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0.apk",
+  "size": 89258213,
+  "sha1": "911fc68be40566e28d60da7743bb3a65ffcbee4a",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-arm64-v8a.apk",
-      "size": 33724100,
-      "sha1": "2c1c6337e77911ee608c1bef7b3f558d8cbe4f2e",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-arm64-v8a.apk",
+      "size": 34792475,
+      "sha1": "ec508287a55acc037a20c30cf96b2f46489eaff9",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-arm64-v8a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-armeabi-v7a.apk",
-      "size": 29990072,
-      "sha1": "1a3b0718a3ea77a88c9553939203dc9a1c4a2ecf",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-armeabi-v7a.apk",
+      "size": 31025679,
+      "sha1": "0a400ac0a2b195bf9d17b9bf84b39c1025f7d6b6",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-armeabi-v7a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-x86_64.apk",
-      "size": 35367240,
-      "sha1": "c7bf8c9d11a2ced98dd452a203ab2ca6b4a1b904",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-x86_64.apk",
+      "size": 36370079,
+      "sha1": "4236863ab5d98a4bdcd2225795429e6756f6c360",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-x86_64.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.10.0/wordbook-0.10.0-x86_64.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.14.0/wordbook-0.14.0-x86_64.apk"
       ]
     }
   ],
-  "notes": "0.10.0 测试版（可直接覆盖 0.9.x 安装）\n\n新增内置词书「28考研刘晓燕」\n- 5059 词、18 个单元（U1~U18），与四六级等六本并列。\n- 来源标注「用户导入 · 刘晓燕 28考研」，非官方授权词库。\n- 加入计划时写入单元/小节，词书详情按单元折叠；学习顺序严格按词表顺序。\n- 升级后词书库自动出现，不需要重新导入；原六本与自制词书数据不受影响。\n\nPDF 词表导入\n- 导入入口新增「PDF 词表」：只读 PDF 内嵌文本层，解析在后台 isolate 完成。\n- 先校验有文本层：扫描件直接提示不支持；解析后进现有预览页，可编辑/删行/去重后再落库，绝不跳过预览。\n- 沿用验证原型：序号锚点 + 列边界 + 跨行释义 + 页眉页脚过滤；单元取页眉，小节只在表内出现标题行时切分。\n- 上限 30MB / 100 页；加密、损坏、超限、0 条都有明确提示。\n- 条数与页眉「共 N 词」不一致时，预览页顶部黄条提示「识别 N 词，页眉标注 M 词」。\n\n解析实测（真实 PDFium，桌面 x86_64）\n- U1 样本：5 页 201 条，与真值逐字一致，0 串行，1",
+  "notes": "0.14.0 测试版（可直接覆盖 0.10.x 安装）\n\n本版把 0.11~0.14 的改动一并发布：\n- 测试局：选词书与 10/20/30 题，只判对错，不写复习进度与错词本；结果页点按钮才把错词加入重练，历史成绩单独保存。\n- 题型预设：学习偏好新增轻量/标准/强化三档，改单项后显示自定义。\n- 词汇量测评：按词频抽 30 词，给出估算区间与掌握分布，只保留最近 5 次。\n- 例句/词组/词根：词书详情可展开，作答后反馈显示 1 条例句；关于页有来源与许可。\n- 错词回流、斩词、词书完整版/核心版、积压默认顺延新词。\n- 刷题语音重播；今日新词量只能到计划页调整。\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-18T23:46:29+08:00"
+  "publishedAt": "2026-12-19T20:40:20+08:00"
 }

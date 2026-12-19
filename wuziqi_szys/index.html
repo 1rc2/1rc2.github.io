@@ -1,24 +1,68 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面已迁移 · 六级听力训练</title>
-<link rel="canonical" href="https://1rc2.github.io/tingli/" />
-<meta http-equiv="refresh" content="0; url=https://1rc2.github.io/tingli/" />
+<link rel="canonical" href="https://1rc2.github.io/tingli/">
+<meta http-equiv="refresh" content="0; url=https://1rc2.github.io/tingli/">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="color-scheme" content="light">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-       background:#f4f6f8;color:#1f2937}
-  .box{background:#fff;padding:28px 32px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center}
-  a{color:#2a6df4;text-decoration:none;font-weight:600}
+  :root{
+    --paper:#FAF8F3;
+    --surface:#FFFFFF;
+    --ink:#14161B;
+    --ink-2:#3D4450;
+    --muted:#5C6370;
+    --line:#E4DFD4;
+    --accent:#1F47D6;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;
+    display:grid;place-items:center;
+    padding:24px;
+    background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .box{
+    width:min(420px,100%);
+    padding:32px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 2px 4px rgba(20,22,27,.04),0 18px 36px -24px rgba(20,22,27,.28);
+  }
+  .kicker{
+    display:block;
+    font:600 12px/1.5 var(--mono);
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  h1{margin:12px 0 8px;font-size:24px;line-height:1.3;letter-spacing:-.02em}
+  p{margin:0 0 16px;color:var(--ink-2);font-size:15px}
+  a{
+    display:inline-flex;align-items:center;
+    min-height:44px;padding:0 18px;
+    border-radius:10px;background:var(--accent);color:#fff;
+    font-size:15px;font-weight:600;text-decoration:none;
+  }
+  a:hover{background:#1739AE}
+  .note{margin:16px 0 0;font:500 12px/1.6 var(--mono);color:var(--muted)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
   <div class="box">
-    <p>听力训练页已迁移到新地址</p>
-    <p><a href="https://1rc2.github.io/tingli/">https://1rc2.github.io/tingli/</a></p>
-    <p style="font-size:12px;color:#6b7280">正在自动跳转…</p>
+    <span class="kicker">MOVED · 已迁移</span>
+    <h1>听力训练页已迁移</h1>
+    <p>新地址：https://1rc2.github.io/tingli/</p>
+    <a href="https://1rc2.github.io/tingli/">前往新页面</a>
+    <p class="note">正在自动跳转…</p>
   </div>
   <script>location.replace("https://1rc2.github.io/tingli/" + location.hash);</script>
 </body>

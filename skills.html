@@ -6,7 +6,7 @@
 <title>芙伊 · FUYI — 技能库</title>
 <meta name="description" content="芙伊的中文智能体技能库：写代码与网页两类共 16 个技能，支持批量、分类、推荐与整技能打包下载。">
 <meta name="author" content="1rc2">
-<meta name="theme-color" content="#FAF8F3">
+<meta name="theme-color" content="#FBFAFF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://1rc2.github.io/skills.html">
 <link rel="stylesheet" href="assets/site.css">
@@ -221,6 +221,90 @@
 .pm-fallback{display:none;margin-top:var(--s-3);font-size:var(--t-xs);line-height:1.7;color:var(--ink-2)}
 .pm-fallback a{color:var(--accent-ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){ .pm-spin{animation:none;border-top-color:var(--line-2)} }
+
+/* ================= 方案 C · 明快产品 ================= */
+.page-head{
+  margin-top:24px;padding:32px 36px;
+  border:1px solid #F0E9E0;border-radius:28px;
+  background:linear-gradient(120deg,#FFF7ED 0%,#F6F1FF 55%,#EAF9F1 100%);
+}
+.page-head .page-title{margin-top:10px}
+.page-head .lead{margin-top:12px;max-width:76ch}
+@media (max-width:900px){
+  .page-head{margin-top:12px;padding:24px 20px;border-radius:22px}
+  .page-head .lead{font-size:14.5px;line-height:1.75}
+}
+
+.page-head .kicker{color:#8A82A0}
+.page-title .idx{color:#A79EC0}
+.page-head .lead{color:var(--ink-2)}
+.head-actions{gap:10px}
+.head-actions .btn{border-radius:999px;font-weight:700}
+.btn-rec{background:var(--warn-soft);border-color:#F0E0A8;color:var(--warn)}
+.btn-rec:hover{background:#FFECAE;border-color:#E8D48F}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--line-strong);background:#fff}
+.fchip{border-radius:999px;background:#fff;border-color:var(--line);font-weight:700;color:#5B5470}
+.fchip:hover{border-color:var(--line-strong)}
+.fchip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.fchip .n{opacity:.7}
+.search-box input{border-radius:999px;background:#fff;border-color:var(--line);min-height:44px;padding-left:40px}
+.search-box input:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:transparent}
+.search-box svg{color:var(--muted)}
+.result-count{font-family:var(--sans);font-weight:600;color:var(--muted)}
+.cat-section{margin-top:48px}
+.cat-head{border-color:var(--line);margin-bottom:20px;padding-bottom:14px}
+.cat-head h2{font-weight:800;font-size:26px;letter-spacing:-.035em}
+.cat-head .en{color:var(--muted)}
+.dl-mini{border-radius:999px;background:#fff;border-color:var(--line);font-weight:700;color:var(--ink-2)}
+.dl-mini:hover{border-color:var(--line-strong);background:#fff}
+.skill-grid{gap:14px}
+.skill-card{background:#fff;border-color:var(--line);border-radius:24px;box-shadow:0 16px 40px -34px rgba(80,60,160,.4)}
+.skill-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 26px 48px -30px rgba(80,60,160,.42)}
+.skill-card.is-picked{border-color:var(--accent);box-shadow:0 0 0 2px rgba(108,76,241,.16)}
+.skill-tile{background:#F1EDFF;color:var(--accent-ink);border-radius:14px;font-family:var(--sans)}
+.skill-card:nth-child(4n+1) .skill-tile{background:#FFE9D6;color:#A35A00}
+.skill-card:nth-child(4n+2) .skill-tile{background:#DFF6EA;color:#16794F}
+.skill-card:nth-child(4n+3) .skill-tile{background:#EFE7FF;color:#5536D9}
+.skill-card:nth-child(4n+4) .skill-tile{background:#E4EEFF;color:#2F5AA8}
+.skill-name{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.skill-path{color:var(--muted)}
+.cat-pill{border-radius:999px;background:#F1EDFF;color:var(--accent-ink);font-weight:700}
+.cat-pill.code{background:#E4EEFF;color:#2F5AA8}
+.cat-pill.web{background:#DFF6EA;color:#16794F}
+.skill-desc{color:var(--ink-2);font-size:13.5px;line-height:1.75}
+.skill-meta{color:var(--muted)}
+.raw-link{color:var(--accent-ink)}
+.skill-foot{border-color:var(--line-2)}
+.skill-foot .btn{background:#F6F3FF;border-color:transparent;color:var(--accent-ink);border-radius:999px;padding:0 14px;font-weight:700}
+.skill-foot .btn:hover{background:var(--accent);color:#fff}
+.pick .box{border-color:var(--line-strong);border-radius:7px}
+.pick input:checked + .box{background:var(--accent);border-color:var(--accent)}
+.pick input:focus-visible + .box{outline:3px solid var(--accent);outline-offset:2px}
+.empty{border-color:var(--line-strong);color:var(--muted);border-radius:20px}
+.bulk-bar{background:#fff;border-color:var(--line);border-radius:20px;box-shadow:0 20px 40px -24px rgba(60,40,120,.4)}
+.bulk-bar .bb-txt{color:var(--ink-2)}
+.bulk-bar .bb-txt b{color:var(--accent-ink)}
+.bulk-bar button{background:#F5F2FF;color:var(--ink-2);border-radius:999px;font-weight:700}
+.bulk-bar button:hover{background:#ECE6FF;color:var(--ink)}
+.bulk-bar .bb-primary{background:var(--accent);color:#fff}
+.bulk-bar .bb-primary:hover{background:var(--accent-ink);color:#fff}
+.pm{background:rgba(33,27,56,.45)}
+.pm-card{background:#fff;border-radius:26px;box-shadow:0 40px 80px -40px rgba(33,27,56,.5)}
+.pm-card h3{font-weight:800;letter-spacing:-.02em}
+.pm-spin{border-color:#EFEAFB;border-top-color:var(--accent)}
+.pm-bar{background:#F1EDFF}
+.pm-bar i{background:var(--accent)}
+.pm-text{color:var(--muted)}
+.pm-fallback{color:var(--ink-2)}
+.pm-fallback a{color:var(--accent-ink)}
+@media (max-width:900px){
+  .page-title{font-size:36px}
+  .head-actions .btn{width:100%}
+  .cat-head h2{font-size:23px}
+  .skill-grid{grid-template-columns:1fr}
+  .skill-card{border-radius:22px}
+}
 </style>
 </head>
 <body>

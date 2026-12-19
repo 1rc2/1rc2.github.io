@@ -520,3 +520,114 @@ html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform
 .stack-2{display:grid;gap:var(--s-2)}
 .stack-3{display:grid;gap:var(--s-3)}
 .stack-4{display:grid;gap:var(--s-4)}
+
+/* ==========================================================================
+   方案 C · 明快产品（覆盖层）
+   ========================================================================== */
+:root{
+  --paper:#FBFAFF;
+  --surface:#FFFFFF;
+  --surface-2:#F5F2FF;
+  --ink:#211B38;
+  --ink-2:#4E4763;
+  --muted:#7A7292;
+  --line:#ECE7F8;
+  --line-2:#F4F0FC;
+  --line-strong:#DDD4F5;
+  --accent:#6C4CF1;
+  --accent-ink:#5536D9;
+  --accent-soft:#F1EDFF;
+  --ok:#16794F;
+  --ok-soft:#E7F8EF;
+  --warn:#7A5B00;
+  --warn-soft:#FFF3C4;
+  --danger:#A33A2A;
+  --danger-soft:#FFEDE9;
+  --r-sm:12px;
+  --r-md:18px;
+  --r-lg:26px;
+  --shadow-1:0 1px 2px rgba(33,27,56,.04);
+  --shadow-2:0 18px 40px -26px rgba(60,40,120,.35);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+body{
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(620px 360px at 6% 0%,rgba(108,76,241,.07),transparent 70%),
+    radial-gradient(520px 320px at 98% 14%,rgba(67,192,138,.08),transparent 70%);
+  background-repeat:no-repeat;
+}
+::selection{background:var(--accent);color:#fff}
+
+/* 品牌：渐变方形 + 等宽小字 */
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 10px;border-radius:12px;
+  background:linear-gradient(135deg,#7C5CFF,#A78BFA);
+  color:#fff;font-size:1rem;font-weight:800;letter-spacing:-.02em;
+  box-shadow:0 8px 18px -10px rgba(108,76,241,.7);
+}
+.brand span{
+  font:700 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted);
+}
+
+/* 顶栏 */
+.topbar{
+  background:rgba(251,250,255,.86);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(16px);
+}
+.topbar-in{min-height:64px}
+.topnav{gap:2px;padding:4px;border-radius:999px;background:#F2EDFF}
+.topnav button,.topnav a{
+  min-height:36px;padding:0 14px;border-radius:999px;
+  font-size:var(--t-xs);font-weight:600;color:#5B5470;background:transparent;
+}
+.topnav button:hover,.topnav a:hover{background:#fff;color:var(--ink)}
+.topnav button.active,.topnav a.active{
+  background:#fff;color:var(--accent-ink);font-weight:700;
+  box-shadow:0 2px 8px rgba(60,40,120,.1);
+}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#F5F2FF;color:#5B5470;border:1px solid transparent}
+.icon-btn:hover{background:#ECE6FF;color:var(--accent-ink);border-color:var(--line)}
+.gh-link{
+  min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;
+  background:#fff;color:var(--ink-2);text-decoration:none;
+}
+.gh-link:hover{background:#fff;color:var(--accent-ink);border-color:var(--line-strong)}
+.progress{background:var(--accent)}
+
+/* 底部导航 */
+.tabbar{
+  background:rgba(255,255,255,.94);
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+.tab{color:#8A82A0}
+.tab.active{color:var(--accent-ink);font-weight:700}
+.tab.active::before{display:none}
+.tab.active span{
+  padding:6px 10px;border-radius:999px;background:#F1EDFF;
+}
+
+/* 按钮 */
+.btn{border-radius:999px;font-weight:700}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--line-strong);background:#fff}
+.btn-quiet{background:#F5F2FF;color:var(--ink-2)}
+.btn-quiet:hover{background:#ECE6FF}
+
+/* 标题与区块 */
+.kicker{color:#8A82A0}
+.page-title{font-weight:800;letter-spacing:-.04em}
+.page-title .idx{color:#A79EC0}
+.section-head h2{font-weight:800;letter-spacing:-.035em}
+.chip{border-radius:999px;background:#fff;border-color:var(--line)}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 页脚 */
+.foot{border-top:1px solid var(--line);background:#fff}
+.foot-in{font-family:var(--sans);color:var(--muted)}

@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.15.1",
-  "versionCode": 1501,
+  "versionName": "0.16.0",
+  "versionCode": 1600,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk",
-  "size": 89750333,
-  "sha1": "22bc4e81b710464070d0fbaf56be8efd37a9df33",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0.apk",
+  "size": 90340777,
+  "sha1": "dd74518d4b54b6345046eca607538d9b83ac6b3a",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk",
-      "size": 34924147,
-      "sha1": "99fc302a9ea178917435818667eecb33b206a771",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-arm64-v8a.apk",
+      "size": 35121371,
+      "sha1": "266c193b2299c048fe4ddb1337bbe45f3edbcafb",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk",
-      "size": 31190123,
-      "sha1": "510102c0c504b3acc3a06e87fcacba7e0fdff900",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-armeabi-v7a.apk",
+      "size": 31387347,
+      "sha1": "5ae1d9132dcef44e2a172056cda78a2faa7d9248",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk",
-      "size": 36567287,
-      "sha1": "fb05c7412d591d1845a13ec6ec2c194aa111434d",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-x86_64.apk",
+      "size": 36764515,
+      "sha1": "5ba1e489eb36a83c08f1f24cb15c858c87333f91",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.16.0/wordbook-0.16.0-x86_64.apk"
       ]
     }
   ],
-  "notes": "## 背单词 0.15.1\n\n### 切后台、锁屏也能继续下载\n- 应用内更新的下载改由系统前台服务执行：切到其他 App、锁屏、息屏都不会再中断。\n- 前台服务只在下载期间存在，下完/暂停/取消后立即退出，不会常驻后台。\n\n### 通知栏进度，可暂停可取消\n- 通知栏实时显示「已下载 / 总大小 · 速度 · 剩余时间 · 当前镜像」，并带进度条。\n- 通知栏直接提供「暂停 / 继续 / 取消」三个操作；锁屏界面同样可用。\n- 下载完成且 App 在前台时直接进入安装流程；在后台则发一条「点击安装」通知，点一下回到 App 即拉起安装器。\n- Android 10+ 不允许后台直接弹出安装界面，所以后台完成时走通知，这是系统限制，不是失败。\n\n### 杀进程后按文件长度续传\n- 进度每秒落盘（fsync），进程被系统杀掉后重新进入，按磁盘上安装包的实际长度用 HTTP Range 续上，不会从头再下。\n- 更新页会显示「已暂停 · 已下载 xx MB / xx MB」，点「继续下载」接着下；「取消下载」会删掉半成品与断点。\n- 换镜像仍然不丢已下载字节（直链 → ghproxy.net → gh-proxy.com，单源 15 秒无数据自动换源）。\n\n### 校验失败自动重下\n- 下载完成一定校验 sha1；不匹配就删包整体重下一次，第二次仍失败才报「校验失败」，绝不把坏包交给安装器。\n- 断点/存档损坏只会导致重新下载，不会导致装出坏包。\n\n### 浏览器兜底不变\n- 镜像全部失败、清单请求失败、安装器拉不起来时，「用浏览器打开下载页」入口照旧常驻在更新页与更新弹窗。\n- 旧版本客户端、非 Android 平台仍然走原来的应用内下载逻辑，行为不变。\n\n### 新增权限说明\n- 通知权限（Android 13+ POST_NOTIFICATIONS）：只用于显示下载进度和暂停/取消按钮。不授权也能下载，只是通知栏看不到进度；更新页会给出「去开启」入口。\n- 前台服务（FOREGROUND_SERVICE、FOREGROUND_SERVICE_DATA_SYNC）：系统允许「切后台继续下载」的唯一正规途径，只在下载任务期间存在。\n- 唤醒锁（WAKE_LOCK）：仅下载期间持有，保证锁屏后网络与 CPU 不被挂起，任务结束即释放（另有 30 分钟超时兜底）。\n- 网络状态（ACCESS_NETWORK_STATE）：只用来判断断网后是否等网络恢复再重试，不读取任何内容。\n\n### 国产 ROM 提示\n- 小米、华为、OPPO、vivo 等机型可能在锁屏或长时间后台时清理进程，需要在系统设置里允许本应用「后台运行 / 自启动」。\n- 本应用不申请「忽略电池优化」白名单；如果下载被打断，重新打开更新页会自动恢复成「已暂停」，点继续即可从断点接着下。\n\n### 安装包\n- 通用包：兼容所有设备，老客户端更新用\n- arm64-v8a / armeabi-v7a / x86_64：按设备 ABI 分包\n\nAndroid 7.0+。\n",
+  "notes": "## 背单词 0.16.0\n\n### 真实用时与速度预估\n- 每一局结束都会记录实际作答用时；可查看每局耗时、每日学习时长、题型平均用时与正确率、计划完成进度。\n- 根据真实作答估算每词平均秒数、每小时能过多少词、今日任务预计要多久、按当前节奏计划还剩几天。\n- 样本不足时直接显示「数据还不够」，不给假结论。\n- 新增「最花时间的词」，每词累计用时来自本机作答记录。\n\n### AI 分析\n- AI 首页新增「AI 分析」：上半屏是本地统计（不联网也能看），下半屏是 AI 诊断。\n- 诊断包含近期学习状态、薄弱单词/题型、节奏建议（每天新词量、时间安排）、阶段小结与下一步动作。\n- 历史建议按时间留存；能看到之前说过什么，以及之后正确率、每词用时有没有改善。\n- 支持把统计与建议导出为 Markdown 或 JSON，方便自己留存或发给团队；导出文件不含 API Key。\n\n### 本地记忆（给 AI 的回忆）\n- 结构化保存最近几天学习摘要、薄弱词与错误类型、学习偏好、历史建议结论、你对建议的反馈（有用 / 没用 / 已忽略）。\n- 每次调用 AI（对话、判分、阅读测试、分析）只注入一份有长度上限的摘要，长期使用不会把提示词撑爆。\n- 「本地记忆」页可查看记忆、预览将发送的摘要、清除单条或全部。\n- 记忆只存本机；调用 AI 只发摘要，不上传完整对话或词书原文。\n\n### 无密钥也能正常用\n- 没有配置 API Key 时，导入、刷题、复习、统计、导出全部照常；AI 分析区显示「未配置」和配置入口。\n- AI 请求失败时，本地统计照常显示，建议区给出失败原因并可重试。\n- 同一份统计只生成一次建议，重复点击不会写多条；记忆写入同样幂等。\n\n### 数据库\n- schema 升级到 v17：新增整局用时、AI 分析历史、本地记忆三张表。\n- 仅增量新增，v16 升级不丢数据；回滚旧版本仍可正常读写旧表。\n\n### 安装包\n- 通用包 + arm64-v8a / armeabi-v7a / x86_64 分包，Android 7.0+（minSdk 24）。\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-27T20:12:56+08:00"
+  "publishedAt": "2026-12-27T22:31:45+08:00"
 }

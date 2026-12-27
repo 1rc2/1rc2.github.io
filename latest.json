@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "versionName": "0.15.0",
-  "versionCode": 1500,
+  "versionName": "0.15.1",
+  "versionCode": 1501,
   "minSupportedCode": 300,
-  "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0.apk",
-  "size": 89618833,
-  "sha1": "a4252a078e2bbf391aae1dc2d21cdc531e50ac43",
+  "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk",
+  "size": 89750333,
+  "sha1": "22bc4e81b710464070d0fbaf56be8efd37a9df33",
   "mirrors": [
-    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0.apk",
-    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0.apk"
+    "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk",
+    "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1.apk"
   ],
   "variants": [
     {
       "abi": "arm64-v8a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-arm64-v8a.apk",
-      "size": 34923719,
-      "sha1": "56973873d32512e470ae45b3b3898329fddb235e",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk",
+      "size": 34924147,
+      "sha1": "99fc302a9ea178917435818667eecb33b206a771",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-arm64-v8a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-arm64-v8a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-arm64-v8a.apk"
       ]
     },
     {
       "abi": "armeabi-v7a",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-armeabi-v7a.apk",
-      "size": 31124155,
-      "sha1": "a7ec09ac2d6810d8d0a1daf82d3740229f0c3ada",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk",
+      "size": 31190123,
+      "sha1": "510102c0c504b3acc3a06e87fcacba7e0fdff900",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-armeabi-v7a.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-armeabi-v7a.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-armeabi-v7a.apk"
       ]
     },
     {
       "abi": "x86_64",
-      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-x86_64.apk",
-      "size": 36501323,
-      "sha1": "f5b49d20fd742ca7aba1fc95867db0cc5716a43c",
+      "url": "https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk",
+      "size": 36567287,
+      "sha1": "fb05c7412d591d1845a13ec6ec2c194aa111434d",
       "mirrors": [
-        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-x86_64.apk",
-        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.0/wordbook-0.15.0-x86_64.apk"
+        "https://ghproxy.net/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk",
+        "https://gh-proxy.com/https://github.com/1rc2/dcapp/releases/download/v0.15.1/wordbook-0.15.1-x86_64.apk"
       ]
     }
   ],
-  "notes": "## 背单词 0.15.0\n\n### 拼写提示改成按需点\n- 拼写题默认不再自动给提示，卡片上新增「提示」按钮，点了才显示首字母和字母数。\n- 本词本局用过提示，最高只记「模糊」；不点提示拼对，可以正常记「认识」。\n- 设置里的开关含义改为「是否允许使用拼写提示」。\n\n### 拼写判分两个局统一\n- 测试局和刷题局改用同一套判分：大小写、首尾空格、多余空格、连字符与空格的写法差异算近似正确（记模糊）；少字母、字母顺序错、多字母算错。\n- 同一个词拼错不会再出现「测试局判对、刷题局判错」。\n\n### 单局断了能接着做\n- App 被系统杀掉后重新打开，会回到本局没结算的位置继续，进度不丢。\n- 已经结算过的词不会重复结算；测试局、词汇量测评不做续做。\n\n### 错词本重练不占当天复习名额\n- 错词本重练单独计数，不再挤占当天的复习名额，计划页的待复习数照常。\n- 统计页把「正常学习 / 错词本重练 / 测试局」分开显示。\n\n### 进阶题型：新增例句填空，造句与翻译接入 AI 判分\n- 新增填空题：把例句挖空让你填，离线就能判，已进入题型偏好和重复台阶。\n- 例句缺失的词不会排填空题，不影响出题量。\n- 造句、中译英改为 AI 判分：没配置 AI 密钥时在偏好里显示为不可选并写明原因，配置后可选，不影响无密钥的主流程。\n\n### 其它\n- 数据库升级到 schema v16（新增单局续做进度表、复习记录来源标记），旧数据自动平滑升级，不丢词书与记录。\n\n### 安装包\n- 通用包：兼容所有设备，老客户端更新用\n- arm64-v8a / armeabi-v7a / x86_64：按设备 ABI 分包\n\nAndroid 7.0+。\n",
+  "notes": "## 背单词 0.15.1\n\n### 切后台、锁屏也能继续下载\n- 应用内更新的下载改由系统前台服务执行：切到其他 App、锁屏、息屏都不会再中断。\n- 前台服务只在下载期间存在，下完/暂停/取消后立即退出，不会常驻后台。\n\n### 通知栏进度，可暂停可取消\n- 通知栏实时显示「已下载 / 总大小 · 速度 · 剩余时间 · 当前镜像」，并带进度条。\n- 通知栏直接提供「暂停 / 继续 / 取消」三个操作；锁屏界面同样可用。\n- 下载完成且 App 在前台时直接进入安装流程；在后台则发一条「点击安装」通知，点一下回到 App 即拉起安装器。\n- Android 10+ 不允许后台直接弹出安装界面，所以后台完成时走通知，这是系统限制，不是失败。\n\n### 杀进程后按文件长度续传\n- 进度每秒落盘（fsync），进程被系统杀掉后重新进入，按磁盘上安装包的实际长度用 HTTP Range 续上，不会从头再下。\n- 更新页会显示「已暂停 · 已下载 xx MB / xx MB」，点「继续下载」接着下；「取消下载」会删掉半成品与断点。\n- 换镜像仍然不丢已下载字节（直链 → ghproxy.net → gh-proxy.com，单源 15 秒无数据自动换源）。\n\n### 校验失败自动重下\n- 下载完成一定校验 sha1；不匹配就删包整体重下一次，第二次仍失败才报「校验失败」，绝不把坏包交给安装器。\n- 断点/存档损坏只会导致重新下载，不会导致装出坏包。\n\n### 浏览器兜底不变\n- 镜像全部失败、清单请求失败、安装器拉不起来时，「用浏览器打开下载页」入口照旧常驻在更新页与更新弹窗。\n- 旧版本客户端、非 Android 平台仍然走原来的应用内下载逻辑，行为不变。\n\n### 新增权限说明\n- 通知权限（Android 13+ POST_NOTIFICATIONS）：只用于显示下载进度和暂停/取消按钮。不授权也能下载，只是通知栏看不到进度；更新页会给出「去开启」入口。\n- 前台服务（FOREGROUND_SERVICE、FOREGROUND_SERVICE_DATA_SYNC）：系统允许「切后台继续下载」的唯一正规途径，只在下载任务期间存在。\n- 唤醒锁（WAKE_LOCK）：仅下载期间持有，保证锁屏后网络与 CPU 不被挂起，任务结束即释放（另有 30 分钟超时兜底）。\n- 网络状态（ACCESS_NETWORK_STATE）：只用来判断断网后是否等网络恢复再重试，不读取任何内容。\n\n### 国产 ROM 提示\n- 小米、华为、OPPO、vivo 等机型可能在锁屏或长时间后台时清理进程，需要在系统设置里允许本应用「后台运行 / 自启动」。\n- 本应用不申请「忽略电池优化」白名单；如果下载被打断，重新打开更新页会自动恢复成「已暂停」，点继续即可从断点接着下。\n\n### 安装包\n- 通用包：兼容所有设备，老客户端更新用\n- arm64-v8a / armeabi-v7a / x86_64：按设备 ABI 分包\n\nAndroid 7.0+。\n",
   "minOs": "Android 7.0+（minSdk 24）",
   "force": false,
   "channel": "official",
-  "publishedAt": "2026-12-27T17:40:49+08:00"
+  "publishedAt": "2026-12-27T20:12:56+08:00"
 }

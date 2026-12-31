@@ -6,7 +6,7 @@
 <title>芙伊 · FUYI — 作品与页面</title>
 <meta name="description" content="芙伊的个人站点。前端、安卓与命令行工具的合集：在线代码编辑器、密码学演示、SM4 加密工具。">
 <meta name="author" content="1rc2">
-<meta name="theme-color" content="#07041a">
+<meta name="theme-color" content="#0b0526">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://1rc2.github.io/">
 <meta property="og:type" content="website">
@@ -19,7 +19,8 @@
 <body>
 
 <div class="starfield" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="rays" aria-hidden="true"></div>
 <canvas class="sparks" id="flow" aria-hidden="true"></canvas>
 
 <a class="skip" href="#main">跳到正文</a>
@@ -58,7 +59,196 @@
           <span>SYSTEM ONLINE</span>
           <span>FUYI · 星海档案 · 2026.12</span>
         </div>
-        <span class="arc" aria-hidden="true"></span>
+        <figure class="hero-art" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 560 760" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="hlWing" x1="0" y1="0" x2="1" y2=".4">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset=".24" stop-color="#f0dcff" stop-opacity=".9"/>
+                <stop offset=".5" stop-color="#a855f7" stop-opacity=".8"/>
+                <stop offset=".78" stop-color="#ff4fd0" stop-opacity=".68"/>
+                <stop offset="1" stop-color="#ff4fd0" stop-opacity=".46"/>
+              </linearGradient>
+              <linearGradient id="hlWing2" x1="0" y1=".1" x2="1" y2=".8">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+                <stop offset=".28" stop-color="#cdf2ff" stop-opacity=".85"/>
+                <stop offset=".58" stop-color="#5ee7ff" stop-opacity=".72"/>
+                <stop offset=".82" stop-color="#a855f7" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#a855f7" stop-opacity=".42"/>
+              </linearGradient>
+              <linearGradient id="hlBody" x1=".15" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".34" stop-color="#f4e9ff"/>
+                <stop offset=".62" stop-color="#d9c0ff"/>
+                <stop offset=".84" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#7c5cf0"/>
+              </linearGradient>
+              <linearGradient id="hlRibbon" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5ee7ff" stop-opacity="0"/>
+                <stop offset=".16" stop-color="#5ee7ff" stop-opacity=".9"/>
+                <stop offset=".36" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset=".56" stop-color="#ff4fd0" stop-opacity=".95"/>
+                <stop offset=".78" stop-color="#a855f7" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="hlStreak" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset=".42" stop-color="#ffffff" stop-opacity=".9"/>
+                <stop offset=".78" stop-color="#ff9be8" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ff4fd0" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="hlBloom" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset=".2" stop-color="#ffb3ef" stop-opacity=".62"/>
+                <stop offset=".48" stop-color="#a855f7" stop-opacity=".36"/>
+                <stop offset=".78" stop-color="#4f8bff" stop-opacity=".12"/>
+                <stop offset="1" stop-color="#4f8bff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="hlPlanet" cx=".36" cy=".3" r=".72">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".16" stop-color="#f4eaff"/>
+                <stop offset=".42" stop-color="#cdb6ff"/>
+                <stop offset=".68" stop-color="#7c4de0"/>
+                <stop offset=".9" stop-color="#2c1370"/>
+                <stop offset="1" stop-color="#120536"/>
+              </radialGradient>
+              <filter id="hlSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <filter id="hlBlur" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="18"/>
+              </filter>
+              <filter id="hlGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.2" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- 主光：粉紫核心 + 青蓝外扩 -->
+            <ellipse class="hl-halo" cx="352" cy="300" rx="246" ry="266" fill="url(#hlBloom)" opacity=".52"/>
+            <ellipse cx="300" cy="336" rx="296" ry="212" fill="url(#hlBloom)" opacity=".22"/>
+
+            <!-- 左下淡紫星球 -->
+            <g class="hl-planet" opacity=".85">
+              <circle cx="92" cy="654" r="92" fill="url(#hlBloom)" opacity=".42" filter="url(#hlBlur)"/>
+              <circle cx="92" cy="654" r="62" fill="url(#hlPlanet)"/>
+              <circle cx="92" cy="654" r="62" fill="none" stroke="#ecd9ff" stroke-opacity=".55" stroke-width="1.5"/>
+            </g>
+
+            <!-- 光翼：整片翼膜 + 六根宽羽，向左上展开 -->
+            <g class="hl-wings">
+              <path d="M360 180C280 96 170 44 20 24c40 96 130 196 280 256Z" fill="url(#hlWing)" opacity=".38" filter="url(#hlBlur)"/>
+              <g filter="url(#hlSoft)">
+                <path d="M360 178C290 100 180 50 30 30c120 48 230 110 330 176Z" fill="url(#hlWing)" opacity=".92"/>
+                <path d="M358 192C290 132 170 92 6 76c124 42 244 100 350 142Z" fill="url(#hlWing2)" opacity=".88"/>
+                <path d="M356 206C270 158 160 140 4 132c116 46 236 86 350 98Z" fill="url(#hlWing)" opacity=".9"/>
+                <path d="M354 218C268 210 160 202 24 200c106 24 216 44 328 42Z" fill="url(#hlWing2)" opacity=".82"/>
+                <path d="M352 230C270 250 170 268 60 300c90 6 190-12 290-46Z" fill="url(#hlWing)" opacity=".85"/>
+                <path d="M374 186C430 140 490 112 556 104c-56 36-116 72-178 110Z" fill="url(#hlWing2)" opacity=".78"/>
+              </g>
+              <!-- 羽骨白线 -->
+              <g fill="none" stroke="#fff" stroke-linecap="round">
+                <path d="M360 178C290 100 180 50 30 30" stroke-width="1.8" opacity=".85"/>
+                <path d="M358 192C290 132 170 92 6 76" stroke-width="1.3" opacity=".7"/>
+                <path d="M356 206C270 158 160 140 4 132" stroke-width="1" opacity=".55"/>
+                <path d="M354 218C268 210 160 202 24 200" stroke-width="1.2" opacity=".6"/>
+                <path d="M352 230C270 250 170 268 60 300" stroke-width="1" opacity=".45"/>
+                <path d="M374 186C430 140 490 112 556 104" stroke-width="1" opacity=".5"/>
+              </g>
+              <!-- 像素碎屑 -->
+              <g class="hl-bits" fill="#fff">
+                <rect x="118" y="112" width="9" height="3" opacity=".7"/>
+                <rect x="158" y="128" width="16" height="3" opacity=".5"/>
+                <rect x="214" y="150" width="6" height="3" opacity=".8"/>
+                <rect x="88" y="168" width="22" height="2.5" opacity=".45"/>
+                <rect x="268" y="176" width="12" height="3" opacity=".6"/>
+                <rect x="146" y="232" width="18" height="2.5" opacity=".5"/>
+                <rect x="212" y="254" width="8" height="6" opacity=".7"/>
+                <rect x="96" y="298" width="26" height="2.5" opacity=".35"/>
+                <rect x="430" y="164" width="14" height="3" opacity=".55"/>
+                <rect x="470" y="196" width="8" height="3" opacity=".45"/>
+              </g>
+              <!-- 贯穿画面的细光带 -->
+              <g fill="none" stroke-linecap="round" opacity=".75">
+                <path d="M-30 372C110 322 268 262 430 214c96-28 172-40 232-38" stroke="url(#hlRibbon)" stroke-width="3"/>
+                <path d="M-30 268C120 246 280 218 452 196" stroke="url(#hlRibbon)" stroke-width="1.6" opacity=".7"/>
+                <path d="M-20 470C120 430 260 396 470 372" stroke="url(#hlRibbon)" stroke-width="2.2" opacity=".55"/>
+              </g>
+            </g>
+
+            <!-- 背光光柱：把人物剪影托出来 -->
+            <path d="M366 96c-30 0-46 12-50 34-8 46-11 92-11 138 0 90 9 178 22 262 2 12 16 18 39 18s37-6 39-18c13-84 22-172 22-262 0-46-3-92-11-138-4-22-20-34-50-34Z" fill="url(#hlBody)" opacity=".16" filter="url(#hlBlur)"/>
+
+            <!-- 人物剪影：光之人（头 / 肩 / 收腰 / 裙摆） -->
+            <g transform="translate(366,150) scale(1.42) translate(-366,-150)">
+              <g class="hl-body-float">
+                <!-- 长发：先画在身后 -->
+                <g fill="none" stroke="#d9c6ff" stroke-linecap="round" opacity=".7">
+                  <path d="M350 134c-22 10-34 30-34 56 0 28 6 54 16 78" stroke-width="6"/>
+                  <path d="M344 146c-30 14-44 40-44 76 0 26 4 48 12 68" stroke-width="3"/>
+                  <path d="M386 134c22 12 32 34 30 62-1 22-6 40-14 56" stroke-width="4"/>
+                </g>
+                <!-- 身体 -->
+                <path id="hlFigure" d="M366 128c-13 0-21 8-21 19 0 8 4 14 9 18L352 177C338 180 330 188 330 200c10 14 16 24 17 36l3 30c-6 12-12 24-12 38L320 352c-12 36-22 62-24 80 26 14 54 20 70 20s44-6 70-20c-2-18-12-44-24-80l-18-48c0-14-6-26-12-38l3-30c1-12 7-22 17-36 0-12-8-20-22-23l-2-12c5-4 9-10 9-18 0-11-8-19-21-19Z" fill="url(#hlBody)" filter="url(#hlGlow)"/>
+                <use href="#hlFigure" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+                <!-- 裙摆褶皱 -->
+                <g fill="none" stroke="#8b5cf6" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M352 300c-4 42-11 84-19 126"/>
+                  <path d="M366 306v128"/>
+                  <path d="M380 300c4 42 11 84 19 126"/>
+                  <path d="M338 322c-6 34-14 66-22 96" opacity=".7"/>
+                  <path d="M394 322c6 34 14 66 22 96" opacity=".7"/>
+                </g>
+                <!-- 手臂：贴着身体垂放 -->
+                <g fill="none" stroke="#fff" stroke-linecap="round">
+                  <path d="M336 202c-6 26-9 52-8 78" stroke-width="6.5" opacity=".9"/>
+                  <path d="M396 202c6 26 9 52 8 78" stroke-width="6" opacity=".8"/>
+                </g>
+                <!-- 腰封与飘带 -->
+                <path d="M352 262c10 6 18 6 28 0l4 14c-12 6-24 6-36 0Z" fill="#ff9be8" opacity=".75"/>
+                <path d="M366 276c-6 26-4 52 6 78" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
+                <!-- 头与发饰 -->
+                <ellipse cx="366" cy="146" rx="15" ry="17" fill="url(#hlBody)"/>
+                <path d="M366 128c-9 0-16 4-19 11 7 4 13 5 19 5s12-1 19-5c-3-7-10-11-19-11Z" fill="#fff" opacity=".75"/>
+                <circle cx="366" cy="112" r="5" fill="#fff" opacity=".9"/>
+                <circle cx="366" cy="112" r="11" fill="#ff9be8" opacity=".35" filter="url(#hlSoft)"/>
+              </g>
+            </g>
+
+            <!-- 分段虚光弧 -->
+            <g class="hl-rings" fill="none" stroke="#fff" stroke-linecap="round">
+              <circle class="hl-ring" cx="330" cy="436" r="236" stroke-width="7" stroke-dasharray="40 26" opacity=".55"/>
+              <circle class="hl-ring2" cx="330" cy="436" r="206" stroke-width="2" stroke-dasharray="8 16" opacity=".32"/>
+            </g>
+
+            <!-- 速度线 -->
+            <g class="hl-speed" stroke="url(#hlStreak)" stroke-linecap="round" fill="none">
+              <path d="M-30 168 250 96" stroke-width="2" opacity=".8"/>
+              <path d="M-30 214 208 158" stroke-width="1.3" opacity=".6"/>
+              <path d="M-30 300 268 262" stroke-width="1" opacity=".5"/>
+              <path d="M-30 396 196 372" stroke-width="1.6" opacity=".45"/>
+              <path d="M330 88 620 44" stroke-width="1.4" opacity=".5"/>
+              <path d="M300 640 640 592" stroke-width="1.8" opacity=".4"/>
+            </g>
+
+            <!-- 星芒 -->
+            <g class="hl-stars" fill="#fff">
+              <path class="hl-star" transform="translate(60,100)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(508,92) scale(.72)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(112,470) scale(.58)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(520,392) scale(.5)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(262,58) scale(.44)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+            </g>
+
+            <!-- 镜头光晕 -->
+            <g class="hl-flare" opacity=".8">
+              <ellipse cx="420" cy="196" rx="150" ry="2.6" fill="#fff" filter="url(#hlSoft)"/>
+              <ellipse cx="420" cy="196" rx="54" ry="1.8" fill="#fff"/>
+              <circle cx="420" cy="196" r="13" fill="url(#hlBloom)" filter="url(#hlSoft)"/>
+            </g>
+          </svg>
+        </figure>
+
         <div class="hero-copy">
           <p class="kicker">个人开发 · 武汉</p>
           <h1 class="display">把想法，跑起来<span class="cursor" aria-hidden="true"></span></h1>
@@ -580,7 +770,7 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     let w = 1, h = 1, raf = 0, t = 0, last = 0;
 
-    const PALETTE = ["rgba(198,190,255,", "rgba(160,190,255,", "rgba(255,198,242,", "rgba(190,255,250,"];
+    const PALETTE = ["rgba(255,255,255,", "rgba(255,179,239,", "rgba(198,232,255,", "rgba(255,217,122,"];
     let dust = [], meteors = [], nextMeteor = 0;
 
     function still(){
@@ -589,21 +779,21 @@
     }
 
     function count(){
-      return Math.round(Math.min(72, Math.max(22, (w * h) / 24000)));
+      return Math.round(Math.min(110, Math.max(34, (w * h) / 16000)));
     }
 
     function seed(){
       dust = Array.from({length: count()}, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        s: Math.random() < .74 ? 1 : 2,
-        v: .05 + Math.random() * .2,
-        a: .22 + Math.random() * .55,
+        s: Math.random() < .68 ? 1 : 2,
+        v: .08 + Math.random() * .3,
+        a: .3 + Math.random() * .6,
         ph: Math.random() * Math.PI * 2,
         c: PALETTE[(Math.random() * PALETTE.length) | 0]
       }));
       meteors = [];
-      nextMeteor = 1.4 + Math.random() * 4;
+      nextMeteor = 1 + Math.random() * 3;
     }
 
     function resize(){
@@ -648,9 +838,9 @@
 
       /* 流星：细长渐变尾迹 */
       nextMeteor -= dt;
-      if(nextMeteor <= 0 && meteors.length < 3){
+      if(nextMeteor <= 0 && meteors.length < 4){
         spawnMeteor();
-        nextMeteor = 2.8 + Math.random() * 5.5;
+        nextMeteor = 1.2 + Math.random() * 3.2;
       }
       meteors = meteors.filter(m => {
         m.x += m.sp;
@@ -661,9 +851,10 @@
         const tx = m.x - m.len * .62;
         const ty = m.y - m.len * .32;
         const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
-        g.addColorStop(0, "rgba(255,255,255," + (.85 * k).toFixed(3) + ")");
-        g.addColorStop(.45, "rgba(198,176,255," + (.45 * k).toFixed(3) + ")");
-        g.addColorStop(1, "rgba(139,92,246,0)");
+        g.addColorStop(0, "rgba(255,255,255," + (.95 * k).toFixed(3) + ")");
+        g.addColorStop(.42, "rgba(255,155,232," + (.6 * k).toFixed(3) + ")");
+        g.addColorStop(.72, "rgba(168,85,247," + (.32 * k).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(94,231,255,0)");
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.6;
         ctx.lineCap = "round";

@@ -95,7 +95,13 @@
 
 /* ---------- 基础 ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  /* 裁切而不建立滚动容器：避免固定装饰层的溢出把手机布局视口撑大 */
+  overflow-x:hidden;
+  overflow-x:clip;
+}
 body{
   display:flex;
   flex-direction:column;
@@ -153,6 +159,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .starfield,.stars,.aurora,.sparks{
   position:fixed;inset:0;z-index:0;pointer-events:none;
 }
+/* 固定装饰层必须裁切，否则溢出子元素会把移动端布局宽度撑大 */
+.stars,.aurora,.starfield{overflow:hidden}
 .starfield{overflow:hidden}
 .starfield i{
   position:absolute;

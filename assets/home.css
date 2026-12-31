@@ -376,6 +376,8 @@
   .hero-art{max-width:400px}
 }
 @media (max-width:999px){
+  /* 手机上右溢出的装饰光会撑大布局视口（整页被缩小），收到内容边界内 */
+  .hero::before,.hero::after{left:-10%;right:0}
   .hero{
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"top" "art" "copy" "index";

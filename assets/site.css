@@ -107,6 +107,8 @@ body{
     radial-gradient(860px 520px at 68% 22%,rgba(79,139,255,.26),transparent 66%),
     radial-gradient(1100px 760px at 78% 104%,rgba(255,120,220,.22),transparent 60%),
     radial-gradient(760px 540px at 14% 84%,rgba(94,231,255,.13),transparent 68%),
+    radial-gradient(1300px 720px at 92% 108%,rgba(255,255,255,.17),rgba(200,228,255,.14) 26%,rgba(255,140,230,.12) 48%,transparent 72%),
+    radial-gradient(460px 460px at 80% 88%,rgba(255,196,110,.14),transparent 68%),
     linear-gradient(180deg,#0b0526 0%,#080320 44%,#05010f 100%);
   background-attachment:fixed;
   color:var(--ink);
@@ -299,6 +301,7 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .aurora i:nth-child(4){top:57%;--rot:8deg;--h:2px;--o:.34;--bob:16px;--dx:9px;--dur:19s;--delay:-4s}
 .aurora i:nth-child(5){top:73%;--rot:14deg;--h:6px;--o:.42;--bob:-20px;--dx:-16px;--dur:23s;--delay:-15s}
 .aurora i:nth-child(6){top:88%;--rot:6deg;--h:4px;--o:.26;--bob:12px;--dx:8px;--dur:27s;--delay:-9s}
+.aurora i:nth-child(7){top:52%;--rot:21deg;--h:5px;--o:.4;--bob:20px;--dx:-12px;--dur:18s;--delay:-5s}
 @keyframes breathe{
   0%,100%{opacity:calc(var(--o,.5) * .3);transform:rotate(var(--rot)) translate3d(0,0,0) scaleX(.96)}
   50%{opacity:var(--o,.5);transform:rotate(var(--rot)) translate3d(var(--dx,0),var(--bob,10px),0) scaleX(1.05)}
@@ -352,6 +355,116 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   to{transform:translate3d(-280px,190px,0)}
 }
 
+/* ---------- 右下地平线：地表辉光 + 暖金行星 + 密集星点 ---------- */
+.horizon{
+  position:fixed;left:0;right:0;bottom:0;height:46vh;
+  z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%);
+  mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%);
+}
+/* 行星地平线的边缘光：一圈亮白弧 + 上方冷白辉光 */
+.hz-rim{
+  position:absolute;left:-10%;right:-10%;top:34%;height:170%;
+  border-radius:50%;
+  border-top:1.6px solid rgba(255,255,255,.85);
+  background:
+    radial-gradient(72% 100% at 66% 0%,rgba(255,255,255,.52) 0%,rgba(226,240,255,.34) 6%,rgba(190,208,255,.18) 18%,rgba(180,150,255,.09) 34%,rgba(255,120,225,.05) 52%,transparent 70%);
+  animation:hzBreathe 13s ease-in-out infinite alternate;
+}
+.hz-rim::before{
+  content:"";
+  position:absolute;inset:-2px 0 0 0;
+  border-radius:inherit;
+  border-top:2px solid rgba(255,255,255,.7);
+  filter:blur(9px);
+  box-shadow:
+    0 -16px 60px -12px rgba(255,255,255,.55),
+    0 -52px 140px -44px rgba(150,195,255,.55),
+    0 -76px 190px -70px rgba(255,120,225,.45);
+}
+/* 右下密集星点 */
+.hz-stars{
+  position:absolute;right:-2%;bottom:4%;width:64%;height:112%;
+  background-repeat:no-repeat;
+  background-image:
+    radial-gradient(1.8px 1.8px at 14% 82%,rgba(255,255,255,.95),transparent),
+    radial-gradient(1.4px 1.4px at 26% 66%,rgba(255,236,210,.9),transparent),
+    radial-gradient(1.2px 1.2px at 38% 88%,rgba(255,255,255,.85),transparent),
+    radial-gradient(1.6px 1.6px at 48% 72%,rgba(210,232,255,.9),transparent),
+    radial-gradient(1.2px 1.2px at 57% 90%,rgba(255,182,246,.85),transparent),
+    radial-gradient(2px 2px at 66% 78%,rgba(255,255,255,.95),transparent),
+    radial-gradient(1.3px 1.3px at 74% 62%,rgba(255,217,122,.85),transparent),
+    radial-gradient(1.5px 1.5px at 84% 84%,rgba(255,255,255,.9),transparent),
+    radial-gradient(1.2px 1.2px at 92% 70%,rgba(200,228,255,.85),transparent),
+    radial-gradient(1.4px 1.4px at 20% 54%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.2px 1.2px at 44% 50%,rgba(255,255,255,.65),transparent),
+    radial-gradient(1.6px 1.6px at 70% 46%,rgba(255,236,210,.7),transparent),
+    radial-gradient(1.2px 1.2px at 88% 48%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1.4px 1.4px at 8% 40%,rgba(210,232,255,.55),transparent),
+    radial-gradient(1.5px 1.5px at 18% 94%,rgba(255,255,255,.9),transparent),
+    radial-gradient(1.2px 1.2px at 30% 76%,rgba(255,236,210,.85),transparent),
+    radial-gradient(1.7px 1.7px at 52% 60%,rgba(255,255,255,.9),transparent),
+    radial-gradient(1.1px 1.1px at 64% 92%,rgba(255,182,246,.8),transparent),
+    radial-gradient(1.4px 1.4px at 78% 56%,rgba(255,255,255,.8),transparent),
+    radial-gradient(1.2px 1.2px at 96% 88%,rgba(255,236,210,.75),transparent),
+    radial-gradient(1.3px 1.3px at 6% 68%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.1px 1.1px at 40% 44%,rgba(200,228,255,.6),transparent);
+  opacity:.95;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.7));
+  animation:hzTwinkle 7.5s ease-in-out infinite;
+}
+/* 暖金行星：压低到折叠线下缘，只露上半球 */
+.hz-planet{
+  position:absolute;right:4%;bottom:-2%;
+  width:clamp(74px,8.4vw,124px);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 28%,#fff7dc 0%,#ffe3a6 20%,#ffc06a 42%,#e08a3c 64%,#7d3d14 84%,#2a1206 100%);
+  box-shadow:
+    0 0 34px 5px rgba(255,196,110,.32),
+    0 0 110px 18px rgba(255,150,90,.18),
+    inset -9px -7px 24px rgba(24,6,2,.78),
+    inset 5px 5px 16px rgba(255,255,255,.28);
+  opacity:.72;
+  filter:saturate(.92);
+  animation:hzPlanet 22s ease-in-out infinite alternate;
+}
+.hz-planet::after{
+  content:"";
+  position:absolute;inset:0;
+  border-radius:50%;
+  border:1px solid rgba(255,241,205,.55);
+  -webkit-mask-image:linear-gradient(150deg,#000 30%,transparent 62%);
+  mask-image:linear-gradient(150deg,#000 30%,transparent 62%);
+}
+@keyframes hzBreathe{
+  from{opacity:.62;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(-5px)}
+}
+@keyframes hzTwinkle{
+  0%,100%{opacity:.45}
+  42%{opacity:1}
+  70%{opacity:.68}
+}
+@keyframes hzPlanet{
+  from{transform:translate3d(0,5px,0) scale(1)}
+  to{transform:translate3d(-7px,-11px,0) scale(1.045)}
+}
+
+/* 窄屏：地平线下压、亮度收一档，避免压住正文 */
+@media (max-width:999px){
+  .horizon{height:38vh}
+  .hz-rim{
+    top:44%;
+    background:
+      radial-gradient(72% 100% at 66% 0%,rgba(255,255,255,.34) 0%,rgba(226,240,255,.22) 8%,rgba(190,208,255,.11) 22%,rgba(180,150,255,.06) 38%,transparent 66%);
+  }
+  .hz-stars{height:96%;opacity:.8}
+  .hz-planet{width:66px;right:2%;bottom:-4%}
+}
+@media (max-width:640px){
+  .hz-planet{display:none}
+}
+
 .sparks{width:100%;height:100%}
 
 /* 小屏降负载：玻璃模糊与光带层数收一档 */
@@ -363,6 +476,9 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   .aurora i:nth-child(6){display:none}
   .rays{opacity:.32}
   .starfield::before,.starfield::after{opacity:.5}
+  .hz-rim{filter:blur(.6px)}
+  .hz-stars{opacity:.7}
+  .hz-planet{width:76px;right:6%;bottom:16%}
 }
 
 /* 内容层压在星空之上 */
@@ -800,7 +916,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{
   animation:none!important;transition:none!important;
 }
 html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform:none!important}
-html.no-motion .starfield,html.no-motion .aurora,html.no-motion .rays,html.no-motion .sparks{display:none}
+html.no-motion .starfield,html.no-motion .aurora,html.no-motion .rays,html.no-motion .horizon,html.no-motion .sparks{display:none}
 
 /* ---------- 通用小工具 ---------- */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

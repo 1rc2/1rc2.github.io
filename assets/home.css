@@ -150,6 +150,26 @@
   to{opacity:.92;transform:translate3d(7px,-12px,0)}
 }
 
+.hl-planet-gold{
+  transform-box:fill-box;transform-origin:center;
+  animation:hlGoldFloat 16s ease-in-out infinite alternate;
+}
+@keyframes hlGoldFloat{
+  from{transform:translate3d(0,4px,0)}
+  to{transform:translate3d(-6px,-9px,0)}
+}
+.hl-stars-br circle{
+  transform-box:fill-box;transform-origin:center;
+  animation:hlBrtw 5.6s ease-in-out infinite;
+}
+.hl-stars-br circle:nth-child(2n){animation-delay:-1.4s;animation-duration:7.2s}
+.hl-stars-br circle:nth-child(3n){animation-delay:-3.1s;animation-duration:6.4s}
+@keyframes hlBrtw{
+  0%,100%{opacity:.25}
+  45%{opacity:1}
+  72%{opacity:.55}
+}
+
 .hero-top{
   grid-area:top;
   display:flex;
@@ -375,6 +395,7 @@
   /* 小屏优先流畅：模糊滤镜组不做逐帧变换 */
   .hl-wings,.hl-halo,.hl-planet{animation:none}
   .hl-body-float{animation-duration:11s}
+  .hl-planet-gold{animation:none}
 }
 
 /* ---------- 各视图页头 ---------- */
@@ -542,7 +563,7 @@
   padding:0;
   border:1px solid var(--line);
   border-radius:var(--r-lg);
-  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(10,4,32,.5);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   overflow:hidden;
@@ -717,7 +738,7 @@
   flex-direction:column;
   border:1px solid var(--line);
   border-radius:var(--r-lg);
-  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(10,4,32,.5);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   overflow:hidden;
@@ -970,7 +991,7 @@ a.hintbar:hover::after{opacity:1}
   padding:16px;
   border:1px solid var(--line);
   border-radius:var(--r-md);
-  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(10,4,32,.5);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
   overflow:hidden;
@@ -1373,7 +1394,8 @@ body.no-scroll{overflow:hidden}
   .card:hover::before{animation:none!important}
   /* 主体内的部件保留最终姿态，只停掉运动 */
   .hl-halo,.hl-wings,.hl-body-float,.hl-ring,.hl-ring2,
-  .hl-speed path,.hl-star,.hl-bits rect,.hl-flare,.hl-planet{animation:none!important}
+  .hl-speed path,.hl-star,.hl-bits rect,.hl-flare,.hl-planet,
+  .hl-planet-gold,.hl-stars-br circle{animation:none!important}
   .hl-star,.hl-speed path,.hl-bits rect{opacity:.75}
 }
 html.no-motion .view,

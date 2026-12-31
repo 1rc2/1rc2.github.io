@@ -32,7 +32,6 @@
     radial-gradient(360px 280px at 24% 42%,rgba(79,139,255,.34),transparent 72%),
     radial-gradient(260px 200px at 88% 52%,rgba(94,231,255,.28),transparent 72%),
     radial-gradient(320px 240px at 44% 76%,rgba(255,79,208,.20),transparent 74%);
-  filter:blur(22px);
   pointer-events:none;
   animation:heroNebula 16s ease-in-out infinite alternate;
 }
@@ -46,7 +45,6 @@
     radial-gradient(58% 110% at 64% 100%,rgba(255,255,255,.24),rgba(255,179,239,.16) 38%,transparent 72%),
     radial-gradient(46% 96% at 22% 100%,rgba(168,85,247,.22),transparent 70%),
     radial-gradient(40% 80% at 92% 100%,rgba(94,231,255,.16),transparent 72%);
-  filter:blur(26px);
   pointer-events:none;
   animation:horizonBreathe 12s ease-in-out infinite alternate;
 }
@@ -75,8 +73,6 @@
   width:100%;
   height:auto;
   overflow:visible;
-  mix-blend-mode:screen;
-  filter:drop-shadow(0 0 44px rgba(255,79,208,.38)) drop-shadow(0 0 96px rgba(168,85,247,.3));
   /* 指针视差：由脚本写入 --hx / --hy（-0.5 ~ 0.5） */
   transform:translate3d(calc(var(--hx,0) * 14px),calc(var(--hy,0) * 11px),0);
   transition:transform .34s var(--ease);
@@ -307,8 +303,6 @@
   border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
   background:linear-gradient(160deg,rgba(28,10,62,.72),rgba(12,5,38,.62));
-  -webkit-backdrop-filter:blur(18px) saturate(1.4);
-  backdrop-filter:blur(18px) saturate(1.4);
   box-shadow:0 24px 70px -46px rgba(255,79,208,.9),0 0 0 1px rgba(255,150,235,.12) inset;
   position:relative;
   overflow:hidden;
@@ -382,6 +376,8 @@
   .hero-art{max-width:400px}
 }
 @media (max-width:999px){
+  /* 手机上右溢出的装饰光会撑大布局视口（整页被缩小），收到内容边界内 */
+  .hero::before,.hero::after{left:-10%;right:0}
   .hero{
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"top" "art" "copy" "index";
@@ -399,7 +395,6 @@
   .hero-copy{padding-top:6px}
   .hero .lead{font-size:15.5px;line-height:1.88}
   .tag{font-size:11.5px}
-  .hero-svg{filter:drop-shadow(0 0 28px rgba(255,79,208,.34))}
   /* 小屏优先流畅：模糊滤镜组不做逐帧变换 */
   .hl-wings,.hl-halo,.hl-planet,.hl-core,.hl-planet-gold,.hl-planet-violet{animation:none}
   .hl-orbit{animation:none}
@@ -418,8 +413,6 @@
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   background:var(--glass);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
   overflow:hidden;
 }
 .stat{
@@ -571,9 +564,8 @@
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(7,11,34,.8);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
   overflow:hidden;
+  contain:content;
   text-decoration:none;
   color:inherit;
   transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
@@ -746,8 +738,6 @@
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(7,11,34,.8);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
   overflow:hidden;
   transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease);
 }
@@ -856,8 +846,6 @@
   border:1px solid var(--line);
   border-radius:var(--r-md);
   background:linear-gradient(120deg,rgba(255,79,208,.14),rgba(255,255,255,.03) 55%),rgba(7,11,34,.7);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
   overflow:hidden;
   color:inherit;
   text-decoration:none;
@@ -909,8 +897,6 @@ a.hintbar:hover::after{opacity:1}
   border:1px solid var(--line);
   border-radius:var(--r-lg);
   background:var(--glass);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
 }
 .pv-shot{border:1px solid var(--line-2);border-radius:var(--r-sm);overflow:hidden;background:#0a0622}
 .pv-body{
@@ -999,8 +985,6 @@ a.hintbar:hover::after{opacity:1}
   border:1px solid var(--line);
   border-radius:var(--r-md);
   background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.016)),rgba(7,11,34,.82);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
   overflow:hidden;
   text-decoration:none;
   color:inherit;
@@ -1069,8 +1053,6 @@ a.hintbar:hover::after{opacity:1}
   border:1px solid var(--line);
   border-radius:var(--r-md);
   background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.018)),rgba(7,11,34,.72);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
 }
 .set-group:first-child{margin-top:28px}
 .set-group h2{
@@ -1271,8 +1253,6 @@ a.hintbar:hover::after{opacity:1}
 .search-scrim{
   position:absolute;inset:0;
   background:rgba(4,2,14,.66);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
   animation:fadeIn .2s var(--ease) both;
 }
 .search-panel{
@@ -1395,8 +1375,6 @@ body.no-scroll{overflow:hidden}
 }
 @media (max-width:640px){
   .card,.app-card,.repo-card,.pv,.hero-index,.stats{
-    -webkit-backdrop-filter:none;
-    backdrop-filter:none;
     background:rgba(9,13,37,.9);
   }
 }

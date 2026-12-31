@@ -23,7 +23,7 @@
   --paper-2:#0b1233;
   --surface:rgba(255,255,255,.045);
   --surface-2:rgba(255,255,255,.085);
-  --glass:rgba(10,14,42,.62);
+  --glass:rgba(10,14,42,.84);
   --glass-2:rgba(8,11,36,.8);
   --ink:#eef0ff;
   --ink-2:#c6c2e8;
@@ -95,7 +95,13 @@
 
 /* ---------- 基础 ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  /* 裁切而不建立滚动容器：避免固定装饰层的溢出把手机布局视口撑大 */
+  overflow-x:hidden;
+  overflow-x:clip;
+}
 body{
   display:flex;
   flex-direction:column;
@@ -109,6 +115,8 @@ body{
     radial-gradient(760px 540px at 14% 84%,rgba(94,231,255,.12),transparent 70%),
     radial-gradient(1300px 720px at 92% 108%,rgba(240,248,255,.16),rgba(186,214,255,.13) 26%,rgba(255,140,230,.1) 48%,transparent 72%),
     radial-gradient(460px 460px at 80% 88%,rgba(255,196,110,.12),transparent 70%),
+    radial-gradient(900px 620px at 62% 34%,rgba(168,85,247,.28),transparent 68%),
+    radial-gradient(720px 520px at 88% 62%,rgba(255,79,208,.2),transparent 70%),
     linear-gradient(180deg,#0a1134 0%,#080d2c 40%,#060a25 72%,#050821 100%);
   background-attachment:fixed;
   color:var(--ink);
@@ -148,16 +156,17 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .skip:focus{top:12px}
 
 /* ---------- 星空背景层 ---------- */
-.starfield,.stars,.aurora,.rays,.sparks{
+.starfield,.stars,.aurora,.sparks{
   position:fixed;inset:0;z-index:0;pointer-events:none;
 }
+/* 固定装饰层必须裁切，否则溢出子元素会把移动端布局宽度撑大 */
+.stars,.aurora,.starfield{overflow:hidden}
 .starfield{overflow:hidden}
 .starfield i{
   position:absolute;
-  left:-120px;right:-120px;top:0;
-  height:calc(100% + 480px);
+  left:-60px;right:-60px;top:0;
+  height:calc(100% + 320px);
   background-repeat:repeat;
-  will-change:transform;
   transform:translate3d(0,0,0);
 }
 
@@ -189,25 +198,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   animation:skyDriftA 150s linear infinite;
 }
 
-/* 第 2 层：中等星点（实心核 + 一轮弱晕，蓝白与粉紫为主） */
-.starfield i:nth-child(2){
-  background-image:
-    radial-gradient(circle 5px at 36px 58px,rgba(255,255,255,.98) 0 26%,rgba(200,224,255,.5) 48%,transparent 100%),
-    radial-gradient(circle 5px at 120px 28px,rgba(214,236,255,.95) 0 24%,rgba(120,180,255,.42) 50%,transparent 100%),
-    radial-gradient(circle 6px at 206px 72px,rgba(255,206,246,.95) 0 22%,rgba(255,90,210,.34) 50%,transparent 100%),
-    radial-gradient(circle 5px at 286px 44px,rgba(255,255,255,.95) 0 26%,rgba(180,200,255,.4) 50%,transparent 100%),
-    radial-gradient(circle 6px at 66px 140px,rgba(255,226,168,.9) 0 20%,rgba(255,170,80,.3) 52%,transparent 100%),
-    radial-gradient(circle 5px at 168px 124px,rgba(255,255,255,.95) 0 24%,rgba(160,200,255,.4) 50%,transparent 100%),
-    radial-gradient(circle 6px at 250px 160px,rgba(230,214,255,.95) 0 22%,rgba(150,110,255,.36) 52%,transparent 100%),
-    radial-gradient(circle 5px at 308px 210px,rgba(255,255,255,.9) 0 24%,rgba(190,220,255,.35) 50%,transparent 100%),
-    radial-gradient(circle 6px at 30px 240px,rgba(255,196,240,.9) 0 20%,rgba(255,79,208,.3) 52%,transparent 100%),
-    radial-gradient(circle 5px at 122px 268px,rgba(255,255,255,.92) 0 24%,rgba(160,200,255,.35) 50%,transparent 100%),
-    radial-gradient(circle 5px at 204px 246px,rgba(198,232,255,.9) 0 24%,rgba(94,231,255,.3) 52%,transparent 100%),
-    radial-gradient(circle 6px at 278px 296px,rgba(255,255,255,.88) 0 22%,rgba(200,180,255,.32) 52%,transparent 100%);
-  background-size:320px 320px;
-  opacity:.9;
-  animation:skyDriftB 210s linear infinite;
-}
 
 /* 第 3 层：少量前景亮星（核 + 明显星晕，整层缓慢明灭） */
 .starfield i:nth-child(3){
@@ -218,14 +208,16 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
     radial-gradient(circle 8px at 160px 320px,rgba(255,244,214,1) 0 18%,rgba(255,200,120,.45) 38%,rgba(255,160,60,.12) 70%,transparent 100%),
     radial-gradient(circle 10px at 356px 420px,rgba(255,255,255,1) 0 16%,rgba(200,220,255,.5) 36%,rgba(140,170,255,.12) 70%,transparent 100%),
     radial-gradient(circle 9px at 500px 360px,rgba(240,226,255,1) 0 16%,rgba(170,130,255,.5) 36%,rgba(130,90,255,.12) 70%,transparent 100%),
-    radial-gradient(circle 8px at 60px 470px,rgba(255,255,255,.95) 0 18%,rgba(190,215,255,.45) 38%,transparent 100%);
-  background-size:560px 560px;
+    radial-gradient(circle 8px at 60px 470px,rgba(255,255,255,.95) 0 18%,rgba(190,215,255,.45) 38%,transparent 100%),
+    repeating-linear-gradient(112deg,transparent 0 82px,rgba(255,255,255,.16) 82px 83px,transparent 83px 158px,rgba(255,120,225,.12) 158px 159px,transparent 159px 252px,rgba(94,231,255,.1) 252px 253px,transparent 253px 348px),
+    repeating-linear-gradient(112deg,transparent 0 208px,rgba(255,255,255,.22) 208px 210px,transparent 210px 430px);
+  background-size:560px 560px,auto,auto;
   opacity:.92;
   animation:skyDriftC 300s linear infinite,skyFlicker 11s ease-in-out infinite;
 }
-@keyframes skyDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,-340px,0)}}
-@keyframes skyDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(26px,-250px,0)}}
-@keyframes skyDriftC{from{transform:translate3d(0,0,0)}to{transform:translate3d(-16px,-500px,0)}}
+@keyframes skyDriftA{from{transform:translate3d(0,0,0)}to{transform:translate3d(-100px,-200px,0)}}
+@keyframes skyDriftB{from{transform:translate3d(0,0,0)}to{transform:translate3d(80px,-160px,0)}}
+@keyframes skyDriftC{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,-280px,0)}}
 @keyframes skyFlicker{0%,100%{opacity:.72}42%{opacity:1}68%{opacity:.84}}
 
 /* 前景亮星：十字光刺 + 星晕，成群分布、各自闪烁 */
@@ -239,7 +231,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   transform-origin:50% 50%;
   animation:stTwinkle 5.4s ease-in-out infinite;
   animation-delay:var(--dl,0s);
-  will-change:opacity,transform;
 }
 .st::before,.st::after{
   content:"";
@@ -281,34 +272,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 }
 /* 星点：白、粉、青、金四色混排，密度比上一版高一档 */
 
-/* 光带：大团星云 + 六条虹彩光带，呼吸 + 横移 */
-.aurora{overflow:hidden}
-.aurora::before{
-  content:"";
-  position:absolute;left:-18%;top:-22%;
-  width:136%;height:88%;
-  background:
-    radial-gradient(40% 48% at 64% 32%,rgba(168,85,247,.52),transparent 70%),
-    radial-gradient(32% 42% at 84% 14%,rgba(255,79,208,.42),transparent 72%),
-    radial-gradient(36% 46% at 28% 54%,rgba(79,139,255,.34),transparent 74%),
-    radial-gradient(26% 34% at 46% 72%,rgba(94,231,255,.24),transparent 76%);
-  filter:blur(34px);
-  animation:nebulaBreathe 20s ease-in-out infinite alternate;
-}
-.aurora::after{
-  content:"";
-  position:absolute;left:-10%;right:-10%;top:-6%;height:58%;
-  background:linear-gradient(104deg,
-    transparent 6%,
-    rgba(255,255,255,.10) 22%,
-    rgba(255,79,208,.16) 38%,
-    rgba(168,85,247,.18) 52%,
-    rgba(94,231,255,.14) 68%,
-    transparent 88%);
-  filter:blur(26px);
-  mix-blend-mode:screen;
-  animation:auroraSweep 26s ease-in-out infinite alternate;
-}
 .aurora i{
   position:absolute;
   left:-34%;width:168%;
@@ -325,17 +288,12 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
     rgba(255,217,122,.55) 84%,
     rgba(255,79,208,.04) 94%,
     transparent 100%);
-  filter:blur(1.1px);
   opacity:var(--o,.5);
   transform-origin:50% 50%;
   transform:rotate(var(--rot));
-  box-shadow:
-    0 0 16px rgba(255,255,255,.55),
-    0 0 34px rgba(255,79,208,.55),
-    0 0 80px rgba(168,85,247,.38);
+  box-shadow:0 0 24px rgba(255,90,220,.45);
   animation:breathe var(--dur,16s) ease-in-out infinite;
   animation-delay:var(--delay,0s);
-  will-change:opacity,transform;
 }
 .aurora i:nth-child(1){top:9%;--rot:-17deg;--h:6px;--o:.62;--bob:18px;--dx:-14px;--dur:13s;--delay:-2s}
 .aurora i:nth-child(2){top:21%;--rot:-9deg;--h:3px;--o:.46;--bob:-14px;--dx:12px;--dur:17s;--delay:-7s}
@@ -348,61 +306,15 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   0%,100%{opacity:calc(var(--o,.5) * .3);transform:rotate(var(--rot)) translate3d(0,0,0) scaleX(.96)}
   50%{opacity:var(--o,.5);transform:rotate(var(--rot)) translate3d(var(--dx,0),var(--bob,10px),0) scaleX(1.05)}
 }
-@keyframes nebulaBreathe{
-  from{opacity:.7;transform:scale(1) translateY(0)}
-  to{opacity:1;transform:scale(1.08) translateY(-16px)}
-}
-@keyframes auroraSweep{
-  from{opacity:.5;transform:translate3d(-3%,0,0) scaleY(.94)}
-  to{opacity:1;transform:translate3d(3%,8px,0) scaleY(1.06)}
-}
 
-/* 速度线：细长斜向光丝，缓慢右移，集中在中上区域 */
-.rays{
-  overflow:hidden;
-  opacity:.55;
-  -webkit-mask-image:linear-gradient(112deg,transparent 2%,#000 22%,#000 64%,transparent 94%);
-  mask-image:linear-gradient(112deg,transparent 2%,#000 22%,#000 64%,transparent 94%);
-}
-.rays::before,.rays::after{
-  content:"";
-  position:absolute;inset:-25% -45%;
-  background-repeat:repeat;
-  animation:raysDrift 36s linear infinite;
-}
-.rays::before{
-  background-image:repeating-linear-gradient(112deg,
-    transparent 0 82px,
-    rgba(255,255,255,.5) 82px 83px,
-    transparent 83px 158px,
-    rgba(255,120,225,.45) 158px 159px,
-    transparent 159px 252px,
-    rgba(94,231,255,.4) 252px 253px,
-    transparent 253px 348px);
-  filter:blur(.3px);
-  opacity:.32;
-}
-.rays::after{
-  background-image:repeating-linear-gradient(112deg,
-    transparent 0 208px,
-    rgba(255,255,255,.85) 208px 210px,
-    transparent 210px 430px);
-  filter:blur(.9px);
-  opacity:.2;
-  animation-duration:56s;
-  animation-direction:reverse;
-}
-@keyframes raysDrift{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-280px,190px,0)}
-}
+/* 速度线：并入亮星瓦片，减少整屏图层 */
 
 /* ---------- 右下地平线：地表辉光 + 暖金行星 + 密集星点 ---------- */
 .horizon{
   position:fixed;left:0;right:0;bottom:0;height:46vh;
   z-index:0;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%);
-  mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.3) 22%,#000 56%);
+  -webkit-mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.35) 24%,#000 58%);
+  mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.35) 24%,#000 58%);
 }
 /* 行星地平线的边缘光：一圈亮白弧 + 上方冷白辉光 */
 .hz-rim{
@@ -418,7 +330,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   position:absolute;inset:-2px 0 0 0;
   border-radius:inherit;
   border-top:2px solid rgba(255,255,255,.7);
-  filter:blur(9px);
   box-shadow:
     0 -16px 60px -12px rgba(255,255,255,.55),
     0 -52px 140px -44px rgba(150,195,255,.55),
@@ -452,7 +363,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
     radial-gradient(1.3px 1.3px at 6% 68%,rgba(255,255,255,.7),transparent),
     radial-gradient(1.1px 1.1px at 40% 44%,rgba(200,228,255,.6),transparent);
   opacity:.95;
-  filter:drop-shadow(0 0 3px rgba(255,255,255,.7));
   animation:hzTwinkle 7.5s ease-in-out infinite;
 }
 /* 暖金行星：压低到折叠线下缘，只露上半球 */
@@ -511,12 +421,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 
 /* 小屏降负载：玻璃模糊与光带层数收一档 */
 @media (max-width:640px){
-  .aurora::before{filter:blur(22px)}
-  .aurora::after{display:none}
-  .aurora i{filter:blur(1.5px)}
   .aurora i:nth-child(3),
   .aurora i:nth-child(6){display:none}
-  .rays{opacity:.32}
   .starfield::before,.starfield::after{opacity:.5}
   .hz-rim{filter:blur(.6px)}
   .hz-stars{opacity:.7}
@@ -602,7 +508,6 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   background:
     radial-gradient(42% 58% at 82% 2%,var(--view-glow,rgba(255,79,208,.16)),transparent 72%),
     radial-gradient(36% 48% at 12% -6%,var(--view-glow-2,rgba(94,231,255,.1)),transparent 74%);
-  filter:blur(12px);
 }
 #view-app{--view-glow:rgba(255,79,208,.2);--view-glow-2:rgba(94,231,255,.09)}
 #view-web{--view-glow:rgba(94,231,255,.18);--view-glow-2:rgba(168,85,247,.14)}
@@ -672,8 +577,8 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   top:0;
   z-index:60;
   background:rgba(11,5,38,.60);
-  -webkit-backdrop-filter:blur(20px) saturate(1.7);
-  backdrop-filter:blur(20px) saturate(1.7);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
   transition:background var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
 }
@@ -977,7 +882,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{
   animation:none!important;transition:none!important;
 }
 html.no-motion .reveal,html.no-motion .reveal.will{opacity:1!important;transform:none!important}
-html.no-motion .starfield,html.no-motion .stars,html.no-motion .aurora,html.no-motion .rays,html.no-motion .horizon,html.no-motion .sparks{display:none}
+html.no-motion .starfield,html.no-motion .stars,html.no-motion .aurora,html.no-motion .horizon,html.no-motion .sparks{display:none}
 
 /* ---------- 通用小工具 ---------- */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

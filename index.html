@@ -6,7 +6,7 @@
 <title>芙伊 · FUYI — 作品与页面</title>
 <meta name="description" content="芙伊的个人站点。前端、安卓与命令行工具的合集：在线代码编辑器、密码学演示、SM4 加密工具。">
 <meta name="author" content="1rc2">
-<meta name="theme-color" content="#FBFAFF">
+<meta name="theme-color" content="#F2EEE2">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://1rc2.github.io/">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <header class="topbar" id="masthead">
   <div class="topbar-in">
     <a class="brand" href="#home" data-nav="home" aria-label="芙伊 FUYI 首页">
-      <b>芙伊</b><span>FUYI</span>
+      <i class="seal" aria-hidden="true">芙</i><b>芙伊</b><span>FUYI</span>
     </a>
     <nav class="topnav" aria-label="主导航">
       <button data-nav="home" class="active">首页</button>
@@ -50,9 +50,14 @@
   <section class="view" id="view-home" aria-label="首页">
     <div class="wrap">
       <header class="hero">
+        <div class="hero-top">
+          <span>FUYI · ARCHIVE</span>
+          <span>个人作品档案 · 二〇二六</span>
+        </div>
+        <span class="spine" aria-hidden="true">芙伊 · 作品与页面 · 武汉</span>
         <div class="hero-copy">
           <p class="kicker">个人开发 · 武汉</p>
-          <h1 class="display">把想法，跑起来。</h1>
+          <h1 class="display">把想法，跑起来<span class="stop">。</span></h1>
           <p class="lead">从前端页面到安卓应用，再到命令行工具，我在持续搭建属于自己的产品系统。</p>
           <p class="lead">这里记录正在运行的项目、页面状态和还没做完的实验。</p>
           <div class="tag-row">
@@ -841,7 +846,7 @@
       : repoData.filter(r => (r.language || "无语言标记") === repoFilter);
     list.innerHTML = rows.length
       ? rows.map(repoRow).join("")
-      : '<li style="padding:14px 2px;color:var(--muted)">这一类暂时没有仓库。</li>';
+      : '<li class="repo-note">这一类暂时没有仓库。</li>';
   }
 
   function renderRepoRail(){
@@ -874,7 +879,7 @@
       renderRepoRail();
       return;
     }
-    list.innerHTML = '<li class="repo-card"><b style="opacity:.5">载入中…</b></li>';
+    list.innerHTML = '<li class="repo-card repo-loading"><b>载入中…</b></li>';
 
     try{
       const ctl = new AbortController();
@@ -899,7 +904,7 @@
       paintRepos();
       renderRepoRail();
       list.insertAdjacentHTML("beforeend",
-        '<li style="padding:14px 2px;font:500 10.5px/1.7 var(--mono);letter-spacing:.1em;color:var(--muted)">网络不可用，以上为内置列表</li>');
+        '<li class="repo-note">网络不可用，以上为内置列表</li>');
     }
   }
 

@@ -59,7 +59,7 @@
   to{opacity:1;transform:scaleY(1.06)}
 }
 
-/* 首屏主体舞台：自绘光翼 + 人物剪影 + 数据光弧 */
+/* 首屏主体舞台：抽象光核 + 渐变光翼 + 环形轨道（无人物） */
 .hero-art{
   grid-area:art;
   position:relative;
@@ -77,6 +77,10 @@
   overflow:visible;
   mix-blend-mode:screen;
   filter:drop-shadow(0 0 44px rgba(255,79,208,.38)) drop-shadow(0 0 96px rgba(168,85,247,.3));
+  /* 指针视差：由脚本写入 --hx / --hy（-0.5 ~ 0.5） */
+  transform:translate3d(calc(var(--hx,0) * 14px),calc(var(--hy,0) * 11px),0);
+  transition:transform .34s var(--ease);
+  will-change:transform;
 }
 
 /* 主体内的动效部件 */
@@ -87,23 +91,23 @@
 @keyframes hlHalo{from{opacity:.24;transform:scale(.95)}to{opacity:.55;transform:scale(1.06)}}
 
 .hl-wings{
-  transform-box:fill-box;transform-origin:76% 44%;
+  transform-box:fill-box;transform-origin:58% 88%;
   animation:hlWing 10s ease-in-out infinite alternate;
 }
-@keyframes hlWing{from{transform:scale(1) rotate(0deg)}to{transform:scale(1.05) rotate(-2deg)}}
+@keyframes hlWing{from{transform:scale(1) rotate(0deg)}to{transform:scale(1.04) rotate(-1.4deg)}}
 
-.hl-body-float{
-  transform-box:fill-box;transform-origin:50% 90%;
-  animation:hlFloat 7s ease-in-out infinite alternate;
+.hl-orbit{
+  animation:dashFlow 26s linear infinite;
 }
-@keyframes hlFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-11px,0)}}
+.hl-orbit-2{animation-duration:38s;animation-direction:reverse}
+@keyframes dashFlow{to{stroke-dashoffset:-580}}
 
 .hl-ring{
-  transform-box:view-box;transform-origin:330px 436px;
+  transform-box:view-box;transform-origin:330px 430px;
   animation:hlSpin 44s linear infinite;
 }
 .hl-ring2{
-  transform-box:view-box;transform-origin:330px 436px;
+  transform-box:view-box;transform-origin:330px 430px;
   animation:hlSpin 68s linear infinite reverse;
 }
 @keyframes hlSpin{to{transform:rotate(360deg)}}
@@ -157,6 +161,10 @@
 @keyframes hlGoldFloat{
   from{transform:translate3d(0,4px,0)}
   to{transform:translate3d(-6px,-9px,0)}
+}
+.hl-planet-violet{
+  transform-box:fill-box;transform-origin:center;
+  animation:hlGoldFloat 21s ease-in-out infinite alternate-reverse;
 }
 .hl-stars-br circle{
   transform-box:fill-box;transform-origin:center;
@@ -387,15 +395,14 @@
 }
 @media (max-width:560px){
   .hero-top span:last-child{display:none}
-  .hero-art{max-width:268px;margin:6px auto 0}
+  .hero-art{max-width:272px;margin:4px auto 0}
   .hero-copy{padding-top:6px}
   .hero .lead{font-size:15.5px;line-height:1.88}
   .tag{font-size:11.5px}
   .hero-svg{filter:drop-shadow(0 0 28px rgba(255,79,208,.34))}
   /* 小屏优先流畅：模糊滤镜组不做逐帧变换 */
-  .hl-wings,.hl-halo,.hl-planet{animation:none}
-  .hl-body-float{animation-duration:11s}
-  .hl-planet-gold{animation:none}
+  .hl-wings,.hl-halo,.hl-planet,.hl-core,.hl-planet-gold,.hl-planet-violet{animation:none}
+  .hl-orbit{animation:none}
 }
 
 /* ---------- 各视图页头 ---------- */
@@ -1393,13 +1400,15 @@ body.no-scroll{overflow:hidden}
   .hero::before,.hero::after,
   .card:hover::before{animation:none!important}
   /* 主体内的部件保留最终姿态，只停掉运动 */
-  .hl-halo,.hl-wings,.hl-body-float,.hl-ring,.hl-ring2,
+  .hl-halo,.hl-wings,.hl-ring,.hl-ring2,.hl-orbit,
   .hl-speed path,.hl-star,.hl-bits rect,.hl-flare,.hl-planet,
-  .hl-planet-gold,.hl-stars-br circle{animation:none!important}
+  .hl-planet-gold,.hl-planet-violet,.hl-stars-br circle{animation:none!important}
   .hl-star,.hl-speed path,.hl-bits rect{opacity:.75}
+  .hero-svg{transform:none!important;transition:none}
 }
 html.no-motion .view,
 html.no-motion .hero.is-in .hero-copy,
 html.no-motion .hero.is-in .hero-index,
 html.no-motion .hero.is-in .hero-art,
 html.no-motion .grid.in .card{animation:none!important}
+html.no-motion .hero-svg{transform:none!important;transition:none}

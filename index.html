@@ -81,12 +81,25 @@
                 <stop offset=".82" stop-color="#a855f7" stop-opacity=".6"/>
                 <stop offset="1" stop-color="#a855f7" stop-opacity=".42"/>
               </linearGradient>
-              <linearGradient id="hlBody" x1=".15" y1="0" x2=".9" y2="1">
+              <linearGradient id="hlShaft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset=".42" stop-color="#ffd6f6" stop-opacity=".42"/>
+                <stop offset=".58" stop-color="#ffffff" stop-opacity=".58"/>
+                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="hlCore" cx=".5" cy=".42" r=".62">
                 <stop offset="0" stop-color="#ffffff"/>
-                <stop offset=".34" stop-color="#f4e9ff"/>
-                <stop offset=".62" stop-color="#d9c0ff"/>
-                <stop offset=".84" stop-color="#a78bfa"/>
-                <stop offset="1" stop-color="#7c5cf0"/>
+                <stop offset=".3" stop-color="#ffe3f8"/>
+                <stop offset=".58" stop-color="#ff8ae0"/>
+                <stop offset=".82" stop-color="#b06bff"/>
+                <stop offset="1" stop-color="#5b3bd0"/>
+              </radialGradient>
+              <linearGradient id="hlOrbit" x1="0" y1="0" x2="1" y2=".3">
+                <stop offset="0" stop-color="#5ee7ff" stop-opacity="0"/>
+                <stop offset=".26" stop-color="#7ff0ff" stop-opacity=".9"/>
+                <stop offset=".52" stop-color="#ffffff" stop-opacity=".95"/>
+                <stop offset=".78" stop-color="#ff7ae0" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
               </linearGradient>
               <linearGradient id="hlRibbon" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#5ee7ff" stop-opacity="0"/>
@@ -137,15 +150,13 @@
               <filter id="hlBlur" x="-35%" y="-35%" width="170%" height="170%">
                 <feGaussianBlur stdDeviation="18"/>
               </filter>
-              <filter id="hlGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="3.2" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
             </defs>
 
-            <!-- 主光：粉紫核心 + 青蓝外扩 -->
-            <ellipse class="hl-halo" cx="352" cy="300" rx="246" ry="266" fill="url(#hlBloom)" opacity=".52"/>
-            <ellipse cx="300" cy="336" rx="296" ry="212" fill="url(#hlBloom)" opacity=".22"/>
+            <!-- 主光：以光核为中心的粉紫核心 + 青蓝外扩 -->
+            <ellipse class="hl-halo" cx="330" cy="426" rx="266" ry="256" fill="url(#hlBloom)" opacity=".4"/>
+            <ellipse cx="330" cy="430" rx="128" ry="126" fill="url(#hlBloom)" opacity=".5"/>
+            <!-- 垂直光柱 -->
+            <path d="M330 70 356 430 330 752 304 430Z" fill="url(#hlShaft)" opacity=".55" filter="url(#hlBlur)"/>
 
             <!-- 左下淡紫星球 -->
             <g class="hl-planet" opacity=".85">
@@ -154,90 +165,75 @@
               <circle cx="92" cy="654" r="62" fill="none" stroke="#ecd9ff" stroke-opacity=".55" stroke-width="1.5"/>
             </g>
 
-            <!-- 光翼：整片翼膜 + 六根宽羽，向左上展开 -->
+            <!-- 抽象光翼：以光核为中心向两侧展开的渐变羽束（无人物、无角色） -->
             <g class="hl-wings">
-              <path d="M360 180C280 96 170 44 20 24c40 96 130 196 280 256Z" fill="url(#hlWing)" opacity=".38" filter="url(#hlBlur)"/>
               <g filter="url(#hlSoft)">
-                <path d="M360 178C290 100 180 50 30 30c120 48 230 110 330 176Z" fill="url(#hlWing)" opacity=".92"/>
-                <path d="M358 192C290 132 170 92 6 76c124 42 244 100 350 142Z" fill="url(#hlWing2)" opacity=".88"/>
-                <path d="M356 206C270 158 160 140 4 132c116 46 236 86 350 98Z" fill="url(#hlWing)" opacity=".9"/>
-                <path d="M354 218C268 210 160 202 24 200c106 24 216 44 328 42Z" fill="url(#hlWing2)" opacity=".82"/>
-                <path d="M352 230C270 250 170 268 60 300c90 6 190-12 290-46Z" fill="url(#hlWing)" opacity=".85"/>
-                <path d="M374 186C430 140 490 112 556 104c-56 36-116 72-178 110Z" fill="url(#hlWing2)" opacity=".78"/>
+                <path d="M330 430C250 336 132 236 36 166c140 92 236 200 294 278Z" fill="url(#hlWing)" opacity=".95"/>
+                <path d="M326 438C246 374 130 314 8 258c140 94 246 174 314 198Z" fill="url(#hlWing2)" opacity=".88"/>
+                <path d="M324 446C240 414 130 380 14 344c136 74 238 116 304 124Z" fill="url(#hlWing)" opacity=".9"/>
+                <path d="M322 452C246 452 140 452 44 424c110 62 210 74 270 56Z" fill="url(#hlWing2)" opacity=".84"/>
+                <path d="M320 458C252 486 168 508 96 486c80 44 166 26 220 0Z" fill="url(#hlWing)" opacity=".86"/>
+                <path d="M336 424C420 338 470 240 548 150c-66 112-124 206-204 292Z" fill="url(#hlWing2)" opacity=".9"/>
+                <path d="M340 430C428 386 500 322 566 244c-66 100-130 160-220 208Z" fill="url(#hlWing)" opacity=".84"/>
+                <path d="M342 438C428 424 494 392 556 332c-64 80-118 120-208 130Z" fill="url(#hlWing2)" opacity=".8"/>
+                <path d="M344 446C420 452 470 442 512 400c-42 68-98 84-162 70Z" fill="url(#hlWing)" opacity=".74"/>
               </g>
               <!-- 羽骨白线 -->
               <g fill="none" stroke="#fff" stroke-linecap="round">
-                <path d="M360 178C290 100 180 50 30 30" stroke-width="1.8" opacity=".85"/>
-                <path d="M358 192C290 132 170 92 6 76" stroke-width="1.3" opacity=".7"/>
-                <path d="M356 206C270 158 160 140 4 132" stroke-width="1" opacity=".55"/>
-                <path d="M354 218C268 210 160 202 24 200" stroke-width="1.2" opacity=".6"/>
-                <path d="M352 230C270 250 170 268 60 300" stroke-width="1" opacity=".45"/>
-                <path d="M374 186C430 140 490 112 556 104" stroke-width="1" opacity=".5"/>
+                <path d="M330 430C250 336 132 236 36 166" stroke-width="1.7" opacity=".85"/>
+                <path d="M326 438C246 374 130 314 8 258" stroke-width="1.2" opacity=".6"/>
+                <path d="M324 446C240 414 130 380 14 344" stroke-width="1" opacity=".45"/>
+                <path d="M322 452C246 452 140 452 44 424" stroke-width="1.1" opacity=".5"/>
+                <path d="M320 458C252 486 168 508 96 486" stroke-width="1" opacity=".35"/>
+                <path d="M336 424C420 338 470 240 548 150" stroke-width="1.2" opacity=".55"/>
+                <path d="M340 430C428 386 500 322 566 244" stroke-width="1" opacity=".4"/>
+                <path d="M342 438C428 424 494 392 556 332" stroke-width="1" opacity=".35"/>
               </g>
               <!-- 像素碎屑 -->
               <g class="hl-bits" fill="#fff">
-                <rect x="118" y="112" width="9" height="3" opacity=".7"/>
-                <rect x="158" y="128" width="16" height="3" opacity=".5"/>
-                <rect x="214" y="150" width="6" height="3" opacity=".8"/>
-                <rect x="88" y="168" width="22" height="2.5" opacity=".45"/>
-                <rect x="268" y="176" width="12" height="3" opacity=".6"/>
-                <rect x="146" y="232" width="18" height="2.5" opacity=".5"/>
-                <rect x="212" y="254" width="8" height="6" opacity=".7"/>
-                <rect x="96" y="298" width="26" height="2.5" opacity=".35"/>
-                <rect x="430" y="164" width="14" height="3" opacity=".55"/>
-                <rect x="470" y="196" width="8" height="3" opacity=".45"/>
-              </g>
-              <!-- 贯穿画面的细光带 -->
-              <g fill="none" stroke-linecap="round" opacity=".75">
-                <path d="M-30 372C110 322 268 262 430 214c96-28 172-40 232-38" stroke="url(#hlRibbon)" stroke-width="3"/>
-                <path d="M-30 268C120 246 280 218 452 196" stroke="url(#hlRibbon)" stroke-width="1.6" opacity=".7"/>
-                <path d="M-20 470C120 430 260 396 470 372" stroke="url(#hlRibbon)" stroke-width="2.2" opacity=".55"/>
+                <rect x="118" y="212" width="9" height="3" opacity=".7"/>
+                <rect x="158" y="240" width="16" height="3" opacity=".5"/>
+                <rect x="214" y="268" width="6" height="3" opacity=".8"/>
+                <rect x="88" y="290" width="22" height="2.5" opacity=".45"/>
+                <rect x="268" y="300" width="12" height="3" opacity=".6"/>
+                <rect x="146" y="352" width="18" height="2.5" opacity=".5"/>
+                <rect x="212" y="374" width="8" height="6" opacity=".7"/>
+                <rect x="96" y="404" width="26" height="2.5" opacity=".35"/>
+                <rect x="430" y="286" width="14" height="3" opacity=".55"/>
+                <rect x="470" y="318" width="8" height="3" opacity=".45"/>
               </g>
             </g>
 
-            <!-- 背光光柱：把人物剪影托出来 -->
-            <path d="M366 96c-30 0-46 12-50 34-8 46-11 92-11 138 0 90 9 178 22 262 2 12 16 18 39 18s37-6 39-18c13-84 22-172 22-262 0-46-3-92-11-138-4-22-20-34-50-34Z" fill="url(#hlBody)" opacity=".16" filter="url(#hlBlur)"/>
-
-            <!-- 人物剪影：光之人（头 / 肩 / 收腰 / 裙摆） -->
-            <g transform="translate(366,150) scale(1.42) translate(-366,-150)">
-              <g class="hl-body-float">
-                <!-- 长发：先画在身后 -->
-                <g fill="none" stroke="#d9c6ff" stroke-linecap="round" opacity=".7">
-                  <path d="M350 134c-22 10-34 30-34 56 0 28 6 54 16 78" stroke-width="6"/>
-                  <path d="M344 146c-30 14-44 40-44 76 0 26 4 48 12 68" stroke-width="3"/>
-                  <path d="M386 134c22 12 32 34 30 62-1 22-6 40-14 56" stroke-width="4"/>
-                </g>
-                <!-- 身体 -->
-                <path id="hlFigure" d="M366 128c-13 0-21 8-21 19 0 8 4 14 9 18L352 177C338 180 330 188 330 200c10 14 16 24 17 36l3 30c-6 12-12 24-12 38L320 352c-12 36-22 62-24 80 26 14 54 20 70 20s44-6 70-20c-2-18-12-44-24-80l-18-48c0-14-6-26-12-38l3-30c1-12 7-22 17-36 0-12-8-20-22-23l-2-12c5-4 9-10 9-18 0-11-8-19-21-19Z" fill="url(#hlBody)" filter="url(#hlGlow)"/>
-                <use href="#hlFigure" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
-                <!-- 裙摆褶皱 -->
-                <g fill="none" stroke="#8b5cf6" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
-                  <path d="M352 300c-4 42-11 84-19 126"/>
-                  <path d="M366 306v128"/>
-                  <path d="M380 300c4 42 11 84 19 126"/>
-                  <path d="M338 322c-6 34-14 66-22 96" opacity=".7"/>
-                  <path d="M394 322c6 34 14 66 22 96" opacity=".7"/>
-                </g>
-                <!-- 手臂：贴着身体垂放 -->
-                <g fill="none" stroke="#fff" stroke-linecap="round">
-                  <path d="M336 202c-6 26-9 52-8 78" stroke-width="6.5" opacity=".9"/>
-                  <path d="M396 202c6 26 9 52 8 78" stroke-width="6" opacity=".8"/>
-                </g>
-                <!-- 腰封与飘带 -->
-                <path d="M352 262c10 6 18 6 28 0l4 14c-12 6-24 6-36 0Z" fill="#ff9be8" opacity=".75"/>
-                <path d="M366 276c-6 26-4 52 6 78" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-                <!-- 头与发饰 -->
-                <ellipse cx="366" cy="146" rx="15" ry="17" fill="url(#hlBody)"/>
-                <path d="M366 128c-9 0-16 4-19 11 7 4 13 5 19 5s12-1 19-5c-3-7-10-11-19-11Z" fill="#fff" opacity=".75"/>
-                <circle cx="366" cy="112" r="5" fill="#fff" opacity=".9"/>
-                <circle cx="366" cy="112" r="11" fill="#ff9be8" opacity=".35" filter="url(#hlSoft)"/>
-              </g>
+            <!-- 贯穿画面的细光带 -->
+            <g fill="none" stroke-linecap="round" opacity=".78">
+              <path d="M-30 372C110 322 268 262 430 214c96-28 172-40 232-38" stroke="url(#hlRibbon)" stroke-width="3"/>
+              <path d="M-30 268C120 246 280 218 452 196" stroke="url(#hlRibbon)" stroke-width="1.6" opacity=".7"/>
+              <path d="M-20 470C120 430 260 396 470 372" stroke="url(#hlRibbon)" stroke-width="2.2" opacity=".55"/>
             </g>
 
-            <!-- 分段虚光弧 -->
-            <g class="hl-rings" fill="none" stroke="#fff" stroke-linecap="round">
-              <circle class="hl-ring" cx="330" cy="436" r="236" stroke-width="7" stroke-dasharray="40 26" opacity=".55"/>
-              <circle class="hl-ring2" cx="330" cy="436" r="206" stroke-width="2" stroke-dasharray="8 16" opacity=".32"/>
+            <!-- 光核：菱形晶体 + 十字星芒 -->
+            <g class="hl-core">
+              <circle cx="330" cy="430" r="96" fill="url(#hlBloom)" opacity=".5" filter="url(#hlBlur)"/>
+              <circle cx="330" cy="430" r="42" fill="url(#hlBloom)" opacity=".8" filter="url(#hlSoft)"/>
+              <rect x="299" y="399" width="62" height="62" transform="rotate(45 330 430)" fill="url(#hlCore)" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>
+              <rect x="315" y="415" width="30" height="30" transform="rotate(45 330 430)" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+              <g stroke="#fff" stroke-linecap="round" filter="url(#hlSoft)">
+                <path d="M330 322v216" stroke-width="1.4" opacity=".5"/>
+                <path d="M222 430h216" stroke-width="1.4" opacity=".5"/>
+              </g>
+              <circle cx="330" cy="430" r="5.5" fill="#fff"/>
+            </g>
+
+            <!-- 环形轨道：虚线圆环 + 两道倾斜轨道 -->
+            <g class="hl-rings" fill="none" stroke-linecap="round">
+              <circle class="hl-ring" cx="330" cy="430" r="206" stroke="url(#hlOrbit)" stroke-width="6" stroke-dasharray="44 28" opacity=".5"/>
+              <circle class="hl-ring2" cx="330" cy="430" r="178" stroke="#fff" stroke-width="2" stroke-dasharray="8 18" opacity=".3"/>
+              <g transform="rotate(-24 330 430)">
+                <ellipse class="hl-orbit" cx="330" cy="430" rx="262" ry="92" stroke="url(#hlOrbit)" stroke-width="2.2" stroke-dasharray="34 24" opacity=".6"/>
+              </g>
+              <g transform="rotate(18 330 430)">
+                <ellipse class="hl-orbit hl-orbit-2" cx="330" cy="430" rx="234" ry="70" stroke="#9fd8ff" stroke-width="1.2" stroke-dasharray="5 20" opacity=".45"/>
+              </g>
             </g>
 
             <!-- 速度线 -->
@@ -248,6 +244,7 @@
               <path d="M-30 396 196 372" stroke-width="1.6" opacity=".45"/>
               <path d="M330 88 620 44" stroke-width="1.4" opacity=".5"/>
               <path d="M300 640 640 592" stroke-width="1.8" opacity=".4"/>
+              <path d="M-30 520 180 520" stroke-width="1.2" opacity=".3"/>
             </g>
 
             <!-- 星芒 -->
@@ -257,13 +254,15 @@
               <path class="hl-star" transform="translate(112,470) scale(.58)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
               <path class="hl-star" transform="translate(520,392) scale(.5)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
               <path class="hl-star" transform="translate(262,58) scale(.44)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(452,132) scale(.62)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
+              <path class="hl-star" transform="translate(96,600) scale(.5)" d="M0 -18 3.2 -3.2 18 0 3.2 3.2 0 18 -3.2 3.2 -18 0 -3.2 -3.2Z"/>
             </g>
 
-            <!-- 镜头光晕 -->
+            <!-- 镜头光晕：穿过光核 -->
             <g class="hl-flare" opacity=".8">
-              <ellipse cx="420" cy="196" rx="150" ry="2.6" fill="#fff" filter="url(#hlSoft)"/>
-              <ellipse cx="420" cy="196" rx="54" ry="1.8" fill="#fff"/>
-              <circle cx="420" cy="196" r="13" fill="url(#hlBloom)" filter="url(#hlSoft)"/>
+              <ellipse cx="330" cy="430" rx="228" ry="2.6" fill="#fff" filter="url(#hlSoft)"/>
+              <ellipse cx="330" cy="430" rx="76" ry="1.8" fill="#fff"/>
+              <circle cx="330" cy="430" r="13" fill="url(#hlBloom)" filter="url(#hlSoft)"/>
             </g>
 
             <!-- 右下：地表辉光、暖金行星、密集星点、伸向画面的光带 -->
@@ -277,6 +276,12 @@
               <circle cx="512" cy="606" r="66" fill="url(#hlGoldBloom)" opacity=".5" filter="url(#hlSoft)"/>
               <circle cx="512" cy="606" r="30" fill="url(#hlGold)" opacity=".92"/>
               <circle cx="512" cy="606" r="30" fill="none" stroke="#fff1cd" stroke-opacity=".6" stroke-width="1.2"/>
+            </g>
+            <!-- 右侧悬浮的紫蓝小球 -->
+            <g class="hl-planet-violet">
+              <circle cx="478" cy="306" r="34" fill="url(#hlBloom)" opacity=".45" filter="url(#hlSoft)"/>
+              <circle cx="478" cy="306" r="15" fill="url(#hlPlanet)"/>
+              <circle cx="478" cy="306" r="15" fill="none" stroke="#e3d3ff" stroke-opacity=".6" stroke-width="1"/>
             </g>
             <g class="hl-stars-br" fill="#fff">
               <circle cx="424" cy="470" r="1.6"/><circle cx="452" cy="516" r="1.2" opacity=".8"/>
@@ -1451,6 +1456,31 @@
       glowNode.style.setProperty("--my", (glowY - r.top) + "px");
     });
   }, { passive:true });
+
+  /* ==========================================================
+     首屏视差：鼠标在首屏内移动时主体轻微位移（仅鼠标 + 未降级）
+     ========================================================== */
+  (() => {
+    const hero = document.querySelector(".hero");
+    const art = hero && hero.querySelector(".hero-svg");
+    if(!hero || !art) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, mx = 0, my = 0;
+    hero.addEventListener("pointermove", e => {
+      if(e.pointerType !== "mouse") return;
+      if(document.documentElement.classList.contains("no-motion")) return;
+      const r = hero.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      mx = (e.clientX - r.left) / r.width - .5;
+      my = (e.clientY - r.top) / r.height - .5;
+      if(raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        art.style.setProperty("--hx", mx.toFixed(3));
+        art.style.setProperty("--hy", my.toFixed(3));
+      });
+    }, { passive:true });
+  })();
 
   /* ==========================================================
      启动

@@ -1,0 +1,14 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.vercel/
+
+# 本地环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log

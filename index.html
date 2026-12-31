@@ -287,27 +287,23 @@
   /* ==========================================================
      内容配置：改这里就能改页面
      ========================================================== */
-  const SITE = {
-    user: "1rc2",
-    brand: "芙伊",
-    url: "https://1rc2.github.io/"
-  };
+  const SITE = { user: "1rc2" };
 
   /* state: live 已上线 / hold 暂不上。
      id 就是仓库名（子路径），hue 决定它在这站上的颜色。 */
   const PROJECTS = [
     { id:"daimagongju", name:"代码工具", en:"Code Editor", url:"https://1rc2.github.io/daimagongju/",
       desc:"Python、C、C++ 写完就点运行，输出直接出现在下面，不用装环境。",
-      tags:["网页","工具"], featured:true, state:"live", hue:"#3C5A6E", mark:"码" },
+      tags:["网页","工具"], state:"live", hue:"#3C5A6E", mark:"码" },
     { id:"hill-cipher", name:"密码学演示", en:"Ciphers", url:"https://1rc2.github.io/hill-cipher/",
       desc:"希尔、仿射、代换、维吉尼亚、置换、移位，六种经典密码的在线加解密。",
-      tags:["网页","密码学"], featured:true, state:"live", hue:"#6B4E8E", mark:"密" },
+      tags:["网页","密码学"], state:"live", hue:"#6B4E8E", mark:"密" },
     { id:"mimasm4", name:"SM4 加密工具", en:"SM4 Online", url:"https://1rc2.github.io/mimasm4/",
       desc:"国密 SM4，128 位密钥，加解密全程在浏览器里，数据不上传。",
-      tags:["网页","密码学"], featured:false, state:"live", hue:"#7A4B63", mark:"验" },
+      tags:["网页","密码学"], state:"live", hue:"#7A4B63", mark:"验" },
     { id:"6test", name:"六级题库", en:"CET-6 Trainer", url:"https://1rc2.github.io/6test/",
       desc:"大学英语六级真题在线刷题：模拟考试、单项训练、自动判分，进度本地保存。",
-      tags:["网页","学习"], featured:false, state:"live", hue:"#2E6E5A", mark:"六" }
+      tags:["网页","学习"], state:"live", hue:"#2E6E5A", mark:"六" }
   ];
   const LIVE = PROJECTS.filter(p => p.state === "live");
 
@@ -389,14 +385,12 @@
       if(el) el.hidden = (r !== route);
     });
     $$("[data-nav]").forEach(el => {
-      el.classList.toggle("active", el.dataset.nav === route);
-    });
-    const activeTab = $('.tab[data-nav="' + route + '"]');
-    $$(".tab").forEach(t => t.removeAttribute("aria-current"));
-    if(activeTab) activeTab.setAttribute("aria-current","page");
-    $$(".topnav [data-nav]").forEach(el => {
-      if(el.dataset.nav === route) el.setAttribute("aria-current","page");
-      else el.removeAttribute("aria-current");
+      const on = el.dataset.nav === route;
+      el.classList.toggle("active", on);
+      if(el.matches(".tab, .topnav [data-nav]")){
+        if(on) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
+      }
     });
 
     if(push !== false){
@@ -546,8 +540,7 @@
           : '<div class="shot-body"><span class="shot-mark" aria-hidden="true">' + esc(p.mark) + '</span>' +
             '<span class="shot-en">' + esc(p.en) + '</span></div>') +
       '</div>' +
-      (withState ? '<div class="card-meta">' + state + '<span class="card-tags">' + p.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</span></div>'
-                 : '<div class="card-meta"><span class="card-tags">' + p.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</span></div>') +
+      '<div class="card-meta">' + state + '<span class="card-tags">' + p.tags.map(t => '<span>' + esc(t) + '</span>').join("") + '</span></div>' +
       '<p class="card-desc">' + esc(p.desc) + '</p>' +
     '</a>';
   }

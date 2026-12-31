@@ -508,7 +508,8 @@ function saveBlob(blob,name){
 }
 
 /* ---------- 核心：按技能列表打包 ---------- */
-async function bundleSkills(skills, zipName, title){
+// single=true 时只打包一个技能，zip 内以技能名为根目录；否则保留 cat/name 目录结构
+async function bundle(skills, zipName, title, single){
   if(!skills.length) return;
   showPM(title);
   try{
@@ -519,6 +520,7 @@ async function bundleSkills(skills, zipName, title){
     const prefixes=skills.map(s=>s.cat+"/"+s.name+"/");
     const files=all.filter(p=>prefixes.some(pre=>p.startsWith(pre)));
     if(!files.length) throw new Error("没有匹配到文件");
+    const base=single?prefixes[0]:"";
     const zip=new JSZip();
     let done=0;
     async function worker(){
@@ -528,8 +530,7 @@ async function bundleSkills(skills, zipName, title){
         const p=files[i];
         const resp=await fetch(RAW+"/"+p);
         if(resp.ok){
-          const buf=await resp.arrayBuffer();
-          zip.file(p,buf);
+          zip.file(base?skills[0].name+"/"+p.slice(base.length):p, await resp.arrayBuffer());
         }
         setPM(8+(i/files.length)*78, "下载 "+(i+1)+"/"+files.length+"："+p);
       }
@@ -538,40 +539,7 @@ async function bundleSkills(skills, zipName, title){
     setPM(88,"正在生成 ZIP…");
     const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE"},m=>setPM(88+m.percent*.11,"压缩中 "+Math.round(m.percent)+"%"));
     saveBlob(blob,zipName);
-    setPM(100,"完成："+zipName);
-    setTimeout(hidePM,700);
-  }catch(err){
-    pmText.textContent="出错："+err.message;
-    pmFallback.style.display="block";
-  }
-}
-
-/* 单技能整目录：zip 内以技能名为根 */
-async function bundleOne(s){
-  showPM("打包 "+s.name);
-  try{
-    await ensureJSZip();
-    const all=await ensureTree();
-    const pre=s.cat+"/"+s.name+"/";
-    const files=all.filter(p=>p.startsWith(pre));
-    if(!files.length) throw new Error("没有匹配到文件");
-    const zip=new JSZip();
-    let done=0;
-    async function worker(){
-      while(true){
-        const i=done++;
-        if(i>=files.length) break;
-        const p=files[i];
-        const resp=await fetch(RAW+"/"+p);
-        if(resp.ok) zip.file(s.name+"/"+p.slice(pre.length), await resp.arrayBuffer());
-        setPM((i/files.length)*88, "下载 "+(i+1)+"/"+files.length+"："+p);
-      }
-    }
-    await Promise.all(Array.from({length:6},worker));
-    setPM(90,"生成 ZIP…");
-    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE"},m=>setPM(90+m.percent*.09,"压缩中 "+Math.round(m.percent)+"%"));
-    saveBlob(blob,s.name+".zip");
-    setPM(100,"完成");
+    setPM(100,single?"完成":"完成："+zipName);
     setTimeout(hidePM,700);
   }catch(err){
     pmText.textContent="出错："+err.message;
@@ -634,7 +602,7 @@ document.getElementById("bulk-clear").addEventListener("click",()=>{
 });
 document.getElementById("bulk-dl").addEventListener("click",()=>{
   const list=SKILLS.filter(s=>selected.has(s.cat+"/"+s.name));
-  bundleSkills(list,"skillku-选中-"+list.length+"个.zip","打包选中的 "+list.length+" 个技能");
+  bundle(list,"skillku-选中-"+list.length+"个.zip","打包选中的 "+list.length+" 个技能");
 });
 
 /* ---------- 事件委托 ---------- */
@@ -649,21 +617,21 @@ document.querySelector(".shell").addEventListener("change",e=>{
 document.querySelector(".shell").addEventListener("click",e=>{
   const one=e.target.closest("[data-one]");
   if(one){
-    const [cat,name]=one.dataset.one.split("/");
-    bundleOne(byName[name]);
+    const s=byName[one.dataset.one.split("/")[1]];
+    if(s) bundle([s],s.name+".zip","打包 "+s.name,true);
     return;
   }
   const catdl=e.target.closest("[data-catdl]");
   if(catdl){
     const cat=catdl.dataset.catdl;
-    bundleSkills(SKILLS.filter(s=>s.cat===cat),"skillku-"+cat+"-全部.zip","下载「"+CAT_LABEL[cat]+"」全部");
+    bundle(SKILLS.filter(s=>s.cat===cat),"skillku-"+cat+"-全部.zip","下载「"+CAT_LABEL[cat]+"」全部");
   }
 });
 document.querySelectorAll("[data-pack]").forEach(btn=>{
   btn.addEventListener("click",()=>{
     const pack=PACKS[btn.dataset.pack];
     const list=pack.names.map(n=>byName[n]).filter(Boolean);
-    bundleSkills(list,pack.zip,"推荐套餐："+list.length+" 个技能");
+    bundle(list,pack.zip,"推荐套餐："+list.length+" 个技能");
   });
 });
 

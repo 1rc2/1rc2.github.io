@@ -107,6 +107,7 @@
   .out-stdout{color:var(--text-2)}
   .out-stderr{color:var(--danger)}
   .out-meta{color:#7FBF8F;font-size:12px;margin-bottom:6px;display:block}
+  .out-note{font:500 11px/1.4 var(--sans);font-style:normal;letter-spacing:0;text-transform:none;color:#E0A84A;margin-left:8px}
   .out-error{color:var(--danger)}
   .err-summary{
     margin-bottom:10px;padding:10px 14px;
@@ -195,6 +196,7 @@
   .out-stdout{color:#3B3352}
   .out-stderr{color:#A33A2A}
   .out-meta{color:#16794F}
+  .out-note{color:#9A6700}
   :focus-visible{outline:3px solid #6C4CF1;outline-offset:2px;border-radius:6px}
   @media (max-width:600px){
     body{padding:8px;gap:6px}
@@ -229,7 +231,7 @@
 <div class="symbar" id="symbar"></div>
 <div class="output-panel">
   <div class="output-header">
-    <span>输出</span>
+    <span>输出<em class="out-note">经 emkc.org 第三方执行 · 勿贴敏感信息</em></span>
     <button onclick="clearOutput()">清空</button>
   </div>
   <div class="output-content" id="output"><span class="out-meta">点击「运行」执行代码，输出将显示在此处。</span></div>
@@ -346,7 +348,7 @@ const PY_MODULES = [
   'beautifulsoup4','bs4','lxml','parsel','pyquery','mechanicalsoup',
   'websockets','socketio','trio','anyio',
   // ===== 第三方：图像处理 / 文档 =====
-  'pillow','opencv','scikit-image','imageio','wand','imgkit','pdfkit',
+  'pillow','opencv','wand','imgkit','pdfkit',
   'reportlab','weasyprint','xhtml2pdf','fpdf','PyPDF2','pypdf','pdfplumber',
   'PyMuPDF','openpyxl','xlrd','xlwt','xlsxwriter','pyxlsb','python-docx',
   'python-pptx','odfpy','tablib','petl','ydata-profiling','great-expectations',
@@ -385,8 +387,8 @@ const PY_MODULES = [
   'confuse','appdirs','platformdirs','typing_extensions','jedi','pygls',
   'lsprotocol','pylsp','rope','pyflakes','pycodestyle','pydocstyle','mccabe',
   'ruff','autoflake','pyupgrade','loguru','structlog','colorlog','watchdog',
-  'watchfiles','plyer','playsound','simpleaudio','wave','aifc','sunau',
-  'imghdr','colorsys','graphviz','pydot','networkx','pyvis','dash','bokeh',
+  'watchfiles','plyer','playsound','simpleaudio','aifc',
+  'graphviz','pydot','pyvis',
   'panel','holoviews','hvplot','datashader','geopandas','shapely','fiona',
   'rasterio','pyproj','cartopy','folium','keplergl','contextily','osmnx'
 ];
@@ -461,8 +463,6 @@ const PY_SUBMODULES = {
   html: ['escape','unescape','parser'],
   'xml.etree.ElementTree': ['ElementTree','Element','SubElement','parse','fromstring',
                             'tostring','dump','iterparse','ParseError'],
-  unittest: ['TestCase','main','skip','expectedFailure','TestSuite','TestLoader',
-             'TestResult','TextTestRunner','skipIf','skipUnless'],
   time: ['sleep','time','perf_counter','gmtime','localtime','strftime','strptime',
          'mktime','asctime','ctime','time_ns','monotonic','process_time'],
   calendar: ['month','year','calendar','isleap','weekday','monthrange','weekheader'],
@@ -508,99 +508,29 @@ const PY_SUBMODULES = {
   mmap: ['mmap','ACCESS_READ','ACCESS_WRITE','ACCESS_COPY','ALLOCATIONGRANULARITY','PAGESIZE'],
   ctypes: ['CDLL','WinDLL','Structure','c_int','c_char_p','c_void_p','POINTER','byref','cast','sizeof'],
   sqlite3: ['connect','Connection','Cursor','Row','PARSE_DECLTYPES','PARSE_COLNAMES','version'],
-  tkinter: ['Tk','Frame','Button','Label','Entry','Text','Canvas','Menu','Scrollbar','Listbox','Checkbutton','Radiobutton'],
   turtle: ['Turtle','Screen','forward','left','right','penup','pendown','color','bgcolor','speed','circle','done','bye'],
   'unittest.mock': ['Mock','MagicMock','patch','PropertyMock','call','sentinel','DEFAULT','ANY','create_autospec','mock_open'],
-  // ===== 第三方常用子模块 =====
-  numpy: ['array','arange','linspace','zeros','ones','empty','eye','random','linalg','fft',
-          'sum','mean','std','max','min','dot','matmul','reshape','transpose','concatenate',
-          'vstack','hstack','sin','cos','exp','log','sqrt','pi','inf','nan','where','argmax',
-          'argmin','argsort','sort','unique','ravel','flatten','squeeze','broadcast','append',
-          'insert','delete','flip','rot90','tile','repeat','asarray','loadtxt','savetxt','genfromtxt'],
-  pandas: ['DataFrame','Series','read_csv','read_excel','read_json','read_sql','to_datetime',
-           'to_numeric','concat','merge','pivot_table','crosstab','cut','qcut','get_dummies',
-           'factorize','unique','value_counts','notna','isna','date_range','Index','MultiIndex',
-           'Timestamp','Timedelta','Period','Categorical','read_parquet','read_pickle'],
   'matplotlib.pyplot': ['plot','scatter','bar','hist','pie','boxplot','imshow','contour','xlabel',
                         'ylabel','title','legend','grid','xlim','ylim','xticks','yticks','show',
                         'savefig','figure','subplot','subplots','axhline','axvline','annotate','text',
                         'colorbar','errorbar','violinplot','barh','tight_layout','gca','gcf','close'],
-  requests: ['get','post','put','delete','patch','head','options','request','Session','Response',
-             'RequestException','HTTPError','ConnectionError','Timeout','TooManyRedirects'],
   sklearn: ['datasets','linear_model','preprocessing','model_selection','metrics','decomposition',
             'cluster','neighbors','tree','ensemble','svm','naive_bayes','feature_extraction',
             'feature_selection','pipeline','manifold','gaussian_process','mixture'],
-  torch: ['Tensor','tensor','nn','optim','autograd','cuda','no_grad','device','cat','stack',
-          'squeeze','unsqueeze','transpose','matmul','mm','sum','mean','max','min','abs','sqrt',
-          'exp','log','sin','cos','randn','rand','zeros','ones','empty','arange','from_numpy',
-          'load','save','jit','utils','backends'],
-  django: ['models','views','urls','forms','admin','template','http','shortcuts','conf','utils','core','db','test'],
-  flask: ['Flask','request','Response','render_template','redirect','url_for','jsonify','abort',
-          'session','flash','current_app','g','Blueprint','make_response'],
-  fastapi: ['FastAPI','APIRouter','Depends','HTTPException','status','Query','Path','Body',
-            'Header','Cookie','Request','Response','UploadFile','File','Form','BackgroundTasks','WebSocket'],
   pydantic: ['BaseModel','Field','validator','root_validator','constr','conint','confloat',
              'EmailStr','SecretStr','AnyUrl','UUID4','model_validator','field_validator',
              'computed_field','PrivateAttr','ConfigDict'],
-  sqlalchemy: ['create_engine','Column','Integer','String','Float','Boolean','DateTime',
-               'ForeignKey','relationship','sessionmaker','declarative_base','MetaData','Table',
-               'select','insert','update','delete','text','and_','or_','not_','asc','desc','func'],
-  pytest: ['fixture','mark','parametrize','raises','approx','skip','fail','exit','warns'],
-  bs4: ['BeautifulSoup','Tag','NavigableString','Comment','ResultSet','SoupStrainer'],
-  lxml: ['etree','objectify','html','cssselect'],
-  PIL: ['Image','ImageDraw','ImageFont','ImageFilter','ImageOps','ImageEnhance','ImageColor'],
-  cv2: ['imread','imshow','imwrite','cvtColor','resize','threshold','findContours','Canny',
-        'GaussianBlur','waitKey','destroyAllWindows','putText','rectangle','circle','line'],
-  networkx: ['Graph','DiGraph','MultiGraph','draw','draw_networkx','shortest_path','pagerank',
-             'betweenness_centrality','degree_centrality','connected_components','minimum_spanning_tree'],
-  sympy: ['symbols','Symbol','solve','diff','integrate','limit','simplify','expand','factor',
-          'Matrix','Rational','pi','E','I','oo','cos','sin','tan','exp','log','sqrt','Eq','And','Or'],
-  selenium: ['webdriver','By','Keys','ActionChains','WebDriverWait','expected_conditions'],
-  jinja2: ['Environment','Template','FileSystemLoader','BaseLoader','DictLoader','PackageLoader','ChoiceLoader'],
   yaml: ['load','dump','safe_load','safe_dump','FullLoader','Dumper','Loader','SafeLoader','SafeDumper'],
-  toml: ['load','dumps','loads','TomlDecodeError'],
-  cryptography: ['fernet','hashes','padding','ciphers','x509','hazmat','primitives'],
-  paramiko: ['SSHClient','SFTPClient','AutoAddPolicy','RSAKey','DSSKey','ECDSAKey','Transport','Channel'],
-  redis: ['Redis','StrictRedis','ConnectionPool','PubSub','Pipeline','RedisCluster','Retry'],
-  pymongo: ['MongoClient','DESCENDING','ASCENDING','InsertOne','UpdateOne','DeleteOne','ReplaceOne','BulkWriteError'],
   tqdm: ['tqdm','trange'],
-  rich: ['print','Console','Table','Panel','Progress','Text','Rule','Spinner','Syntax','Markdown','Json','Layout'],
   typer: ['Typer','Option','Argument','echo','secho','style','prompt','confirm'],
   click: ['group','command','option','argument','echo','secho','ClickException','Context'],
   'dateutil.parser': ['parse','isoparse'],
   'dateutil.relativedelta': ['relativedelta','MO','TU','WE','TH','FR','SA','SU'],
-  pytz: ['timezone','utc','all_timezones','common_timezones','country_names'],
-  nltk: ['word_tokenize','sent_tokenize','pos_tag','ngrams','corpus','stem','FreqDist','Tree'],
-  spacy: ['load','blank','Language'],
-  gensim: ['models','corpora','similarities','interfaces','matutils','utils'],
-  transformers: ['pipeline','AutoModel','AutoTokenizer','AutoModelForSequenceClassification',
-                 'BertModel','GPT2Model','AutoConfig','Trainer','TrainingArguments'],
-  'huggingface_hub': ['login','list_models','hf_hub_download','snapshot_download','create_repo'],
-  datasets: ['load_dataset','Dataset','DatasetDict','load_metric','Features','Value','ClassLabel'],
-  psycopg2: ['connect','Error','IntegrityError','OperationalError','DataError','ProgrammingError'],
-  docker: ['from_env','DockerClient'],
-  kubernetes: ['client','config','stream'],
-  celery: ['Celery','shared_task','task','chain','group','chord','signature'],
-  fabric: ['Connection','task','Config','ThreadingGroup'],
-  bcrypt: ['hashpw','checkpw','gensalt'],
-  passlib: ['context','hash','verify'],
   pygments: ['highlight','lex','format','styles','lexers','formatters'],
   markdown: ['Markdown','markdown'],
   dotenv: ['load_dotenv','dotenv_values','set_key','get_key','find_dotenv'],
-  pendulum: ['parse','now','today','yesterday','tomorrow','duration','period','DateTime'],
-  arrow: ['get','now','utcnow','Arrow','ArrowFactory'],
-  fuzzywuzzy: ['fuzz','process'],
-  qrcode: ['QRCode','make'],
-  openpyxl: ['load_workbook','Workbook'],
   'python-docx': ['Document'],
   'python-pptx': ['Presentation'],
-  scrapy: ['Spider','Crawler','Selector','Request','Response','Item','Field','ItemLoader'],
-  playwright: ['sync_playwright','async_playwright','Page','Browser','BrowserContext','Locator'],
-  streamlit: ['title','header','markdown','write','dataframe','button','slider','text_input',
-              'sidebar','selectbox','checkbox','file_uploader','progress','cache_data','session_state'],
-  gradio: ['Interface','Blocks','Row','Column','Tab','Image','Textbox','Dropdown','Button','Chatbot','Examples'],
-  uvicorn: ['run','Server','Config'],
-  aiohttp: ['ClientSession','request','web','Response','FileResponse','WebSocketResponse'],
   'scikit-image': ['io','color','data','draw','exposure','feature','filters','measure','morphology','segmentation','transform','util'],
   skimage: ['io','color','data','draw','exposure','feature','filters','measure','morphology','segmentation','transform','util'],
   seaborn: ['scatterplot','lineplot','barplot','histplot','boxplot','heatmap','pairplot','jointplot','set_theme','set_palette'],
@@ -613,117 +543,14 @@ const PY_SUBMODULES = {
   catboost: ['CatBoostClassifier','CatBoostRegressor','Pool','cv','train'],
   scipy: ['cluster','constants','fftpack','integrate','interpolate','io','linalg','ndimage',
           'optimize','signal','sparse','spatial','special','stats'],
-  tensorflow: ['keras','estimator','train','summary','data','linalg','math','nn','random'],
   keras: ['Model','Sequential','Input','layers','optimizers','losses','metrics','activations','callbacks','utils','datasets','applications'],
-  jax: ['jit','grad','value_and_grad','vmap','pmap','numpy','lax','random','tree_util'],
-  'pyspark': ['SparkSession','SparkContext','SQLContext','DataFrame','Column','Row','functions','types','ml'],
-  pygame: ['init','quit','display','surface','event','key','mouse','font','image','mixer','time','transform','draw','sprite'],
-  IPython: ['embed','display','display_html','display_javascript','clear_output','get_ipython'],
-  'torchvision': ['datasets','models','transforms','utils','io','ops'],
-  gym: ['make','Env','Space','spaces','wrappers','logger'],
-  gymnasium: ['make','Env','Space','spaces','wrappers'],
-  wandb: ['login','init','log','finish','save','restore','use_artifact','log_artifact'],
-  mlflow: ['start_run','end_run','log_param','log_metric','log_artifact','log_artifacts','log_model'],
-  dvc: ['api','repo','stage','output','dependency','params'],
-  hydra: ['initialize','compose','instantiate'],
-  omegaconf: ['OmegaConf','DictConfig','ListConfig'],
-  attrs: ['define','field','asdict','astuple','fields','validators','setters','converters'],
-  pydash: ['get','set','merge','assign','clone','defaults','map','filter','reduce','find','pipe','flow'],
-  toolz: ['get','valmap','keyfilter','merge','dissoc','assoc','update_in','pipe','compose','curry','groupby','join'],
-  'more_itertools': ['chunked','sliced','take','drop','first','last','unique_everseen','pairwise','windowed','grouper','roundrobin'],
-  boltons: ['cacheutils','dictutils','iterutils','listutils','strutils','timeutils'],
-  cattrs: ['Converter','structure','unstructure','register_structure_hook'],
-  loguru: ['logger'],
   structlog: ['get_logger','configure','wrap_logger'],
-  colorama: ['init','Fore','Back','Style'],
-  termcolor: ['colored','cprint'],
-  tabulate: ['tabulate'],
-  prettytable: ['PrettyTable'],
   'python-dateutil': ['parser','relativedelta','rrule'],
   pytz: ['timezone','utc','all_timezones'],
   'pandas': ['DataFrame','Series','read_csv','read_excel','read_json','read_sql'],
   'numpy': ['array','arange','linspace','zeros','ones','empty','eye','random'],
   'matplotlib': ['pyplot','colors','cm','animation','patches','figure','axes','image','transforms','style'],
-  'requests': ['get','post','put','delete','patch','head','options','request','Session'],
-  'httpx': ['Client','AsyncClient','get','post','put','delete','request'],
-  'urllib3': ['PoolManager','ProxyManager','Timeout','Retry'],
-  'websockets': ['connect','serve'],
-  'socketio': ['Client','Server','AsyncClient','AsyncServer','Namespace'],
-  'trio': ['run','open_nursery','sleep','Event','Condition','Semaphore','Lock'],
-  'anyio': ['run','create_task_group','sleep','Event','Condition','Semaphore','Lock'],
-  'tornado': ['web','ioloop','httpserver','httpclient','gen','escape','websocket','template'],
-  'aiohttp': ['ClientSession','request','web'],
   'twisted': ['internet','protocol','reactor','web','words','names','mail'],
-  'bottle': ['Bottle','request','response','route','get','post','put','delete','static_file','redirect','abort'],
-  'pyramid': ['Configurator','request','response','view','security','config'],
-  'dash': ['Dash','dcc','html','dash_table','Input','Output','State','callback'],
-  'streamlit': ['title','header','markdown','write','dataframe','button','slider','text_input'],
-  'gradio': ['Interface','Blocks','Row','Column','Tab','Image','Textbox','Dropdown'],
-  'django': ['models','views','urls','forms','admin','template','http','shortcuts'],
-  'flask': ['Flask','request','Response','render_template','redirect','url_for','jsonify'],
-  'fastapi': ['FastAPI','APIRouter','Depends','HTTPException','status','Query','Path'],
-  'uvicorn': ['run','Server','Config'],
-  'gunicorn': ['app','arbiter','config','worker'],
-  'celery': ['Celery','shared_task','task','chain','group','chord'],
-  'rq': ['Queue','Worker','Job','SimpleWorker','get_current_job'],
-  'huey': ['Huey','RedisHuey','SqliteHuey','task','periodic_task','crontab'],
-  'apscheduler': ['BackgroundScheduler','BlockingScheduler','AsyncIOScheduler','triggers'],
-  'schedule': ['every','run_pending','run_all','clear','get_jobs','cancel_job'],
-  'prefect': ['flow','task','Flow','Task'],
-  'airflow': ['DAG','operators','sensors','hooks'],
-  'luigi': ['Task','Parameter','IntParameter','BoolParameter','DateParameter','build','run','LocalTarget'],
-  'docker': ['from_env','DockerClient'],
-  'kubernetes': ['client','config','stream'],
-  'fabric': ['Connection','task','Config'],
-  'ansible': ['modules','playbook','inventory','plugins','module_utils'],
-  'invoke': ['Collection','Task','task','call','run','Context','Config'],
-  'pytest': ['fixture','mark','parametrize','raises','approx','skip','fail'],
-  'unittest': ['TestCase','main','skip','expectedFailure'],
-  'mock': ['Mock','MagicMock','patch','PropertyMock','call'],
-  'factory': ['Factory','SubFactory','LazyAttribute','Sequence','post_generation'],
-  'faker': ['Faker'],
-  'responses': ['add','delete','reset','calls'],
-  'pygame': ['init','quit','display','surface','event','key','mouse','font','image','mixer'],
-  'pyglet': ['window','app','clock','event','graphics','gl','image','media'],
-  'kivy': ['App','Widget','Button','Label','BoxLayout','GridLayout','Clock'],
-  'wx': ['App','Frame','Panel','Button','StaticText','TextCtrl','BoxSizer','MenuBar','Menu'],
-  'PyQt5': ['QtWidgets','QtCore','QtGui','QtWebEngineWidgets','QtNetwork','QtSql'],
-  'PyQt6': ['QtWidgets','QtCore','QtGui'],
-  'PySide2': ['QtWidgets','QtCore','QtGui'],
-  'PySide6': ['QtWidgets','QtCore','QtGui'],
-  'tkinter': ['Tk','Frame','Button','Label','Entry','Text','Canvas','Menu'],
-  'customtkinter': ['CTk','CTkButton','CTkLabel','CTkEntry','CTkFrame','CTkScrollableFrame'],
-  'dearpygui': ['create_context','destroy_context','create_window','show_viewport','add_button','add_text'],
-  'textual': ['App','Screen','Widget','Label','Button','Input','TextArea','Header','Footer'],
-  'rich': ['print','Console','Table','Panel','Progress','Text'],
-  'prompt_toolkit': ['prompt','PromptSession','FormattedText','HTML','Application','Buffer','Completion','Completer'],
-  'IPython': ['embed','display','get_ipython'],
-  'jupyter': ['console','notebook','nbconvert','kernelspec','client'],
-  'ipykernel': ['kernel','connect','embed_kernel'],
-  'jupyter_client': ['KernelClient','KernelManager','BlockingKernelClient','Session'],
-  'notebook': ['notebookapp','nbextensions','services'],
-  'jupyterlab': ['labapp','commands','launcher','settings'],
-  'nbformat': ['read','write','from_dict','NotebookNode','validate','convert','NO_CONVERT'],
-  'nbconvert': ['export_python','export_html','export_slides','exporters','preprocessors','filters'],
-  'papermill': ['execute_notebook','inspect_notebook','record'],
-  'nbclient': ['NotebookClient','execute','execute_notebook'],
-  'pyautogui': ['moveTo','click','doubleClick','rightClick','dragTo','scroll','typewrite','press','hotkey','screenshot','position','size'],
-  'pynput': ['keyboard','mouse'],
-  'pyperclip': ['copy','paste'],
-  'moviepy': ['VideoFileClip','AudioFileClip','ImageClip','TextClip','CompositeVideoClip','concatenate_videoclips'],
-  'av': ['open','Container','Stream','AudioStream','VideoStream','Packet','Frame'],
-  'pydub': ['AudioSegment','silence','effects'],
-  'librosa': ['load','stft','istft','mel','mfcc','chroma','beat','onset','feature','display','core'],
-  'soundfile': ['read','write','info','available_formats','available_subtypes'],
-  'sounddevice': ['play','rec','playrec','Stream','InputStream','OutputStream','query_devices'],
-  'mido': ['MidiFile','MidiTrack','Message','MetaMessage','open_input','open_output','open_ioport'],
-  'music21': ['converter','stream','note','chord','pitch','duration','key','meter','tempo','metadata'],
-  'pretty_midi': ['PrettyMIDI','Instrument','Note'],
-  'pyttsx3': ['init','speak','runAndWait','stop'],
-  'gTTS': ['gTTS'],
-  'speechrecognition': ['Recognizer','Microphone','AudioFile'],
-  'vosk': ['Model','KaldiRecognizer','SpkModel'],
-  'edge_tts': ['Communicate','list_voices'],
   'torchvision': ['datasets','models','transforms','utils'],
   'torchaudio': ['load','save','info','transforms','datasets'],
   'torchtext': ['data','datasets','transforms'],
@@ -963,6 +790,14 @@ const PY_SUBMODULES = {
   'edge_tts': ['Communicate','list_voices']
 };
 
+function hintResult(list, partial, cur) {
+  return {
+    list: list.map(text => ({text})),
+    from: CodeMirror.Pos(cur.line, cur.ch - partial.length),
+    to: cur
+  };
+}
+
 function pythonCustomHint(cm, options) {
   const cur = cm.getCursor();
   const line = cm.getLine(cur.line);
@@ -973,40 +808,22 @@ function pythonCustomHint(cm, options) {
     const modName = fromImportMatch[1];
     const partial = fromImportMatch[2] || '';
     const subs = PY_SUBMODULES[modName] || PY_SUBMODULES[modName.toLowerCase()] || [];
-    if (subs.length) {
-      const filtered = subs.filter(s => s.toLowerCase().startsWith(partial.toLowerCase()));
-      if (filtered.length) {
-        return {
-          list: filtered.map(s => ({text: s})),
-          from: CodeMirror.Pos(cur.line, cur.ch - partial.length),
-          to: cur
-        };
-      }
-    }
+    const filtered = subs.filter(s => s.toLowerCase().startsWith(partial.toLowerCase()));
+    if (filtered.length) return hintResult(filtered, partial, cur);
   }
   // 2) import xxx 或 from xxx 时提供模块提示
   const importMatch = toCursor.match(/\b(?:import|from)\s+([a-zA-Z_][\w.]*)?$/);
   if (importMatch) {
     const partial = importMatch[1] || '';
     const filtered = PY_MODULES.filter(m => m.toLowerCase().startsWith(partial.toLowerCase()));
-    return {
-      list: filtered.map(m => ({text: m})),
-      from: CodeMirror.Pos(cur.line, cur.ch - partial.length),
-      to: cur
-    };
+    return hintResult(filtered, partial, cur);
   }
   // 3) 普通标识符补全：关键字 + 内置函数
   const wordMatch = toCursor.match(/([a-zA-Z_]\w*)$/);
   if (wordMatch) {
     const partial = wordMatch[1];
     const filtered = PY_BUILTINS.filter(k => k.toLowerCase().startsWith(partial.toLowerCase()));
-    if (filtered.length) {
-      return {
-        list: filtered.map(k => ({text: k})),
-        from: CodeMirror.Pos(cur.line, cur.ch - partial.length),
-        to: cur
-      };
-    }
+    if (filtered.length) return hintResult(filtered, partial, cur);
   }
   return null;
 }
@@ -1028,6 +845,12 @@ editor.on('inputRead', function(cm, change) {
 // 配对映射：左半 → 右半（点击左半时自动插入一对并把光标放中间）
 const PAIR_MAP = {
   '(': ')', '[': ']', '{': '}', '"': '"', "'": "'"
+};
+// 三引号和多行符号：点击后插入的文本及光标偏移
+const BLOCK_SYMBOLS = {
+  '"""': ['""""""', 3],
+  "'''": ["''''''", 3],
+  '/* */': ['/*  */', 3]
 };
 
 const SYMBOLS = [
@@ -1094,22 +917,11 @@ function insertSym(ch) {
     return;
   }
   // 三引号和多行符号的特殊处理
-  if (ch === '"""') {
+  const block = BLOCK_SYMBOLS[ch];
+  if (block) {
     const cur = editor.getCursor();
-    editor.replaceRange('""""""', cur);
-    editor.setCursor({line:cur.line, ch:cur.ch+3});
-    return;
-  }
-  if (ch === "'''") {
-    const cur = editor.getCursor();
-    editor.replaceRange("''''''", cur);
-    editor.setCursor({line:cur.line, ch:cur.ch+3});
-    return;
-  }
-  if (ch === '/* */') {
-    const cur = editor.getCursor();
-    editor.replaceRange('/*  */', cur);
-    editor.setCursor({line:cur.line, ch:cur.ch+3});
+    editor.replaceRange(block[0], cur);
+    editor.setCursor({line:cur.line, ch:cur.ch+block[1]});
     return;
   }
   // 普通符号直接插入
@@ -1199,35 +1011,30 @@ const ERR_MAP = [
     (m,msg)=>({type:'错误',msg:msg.trim()})]
 ];
 
+function matchError(text, tbLine, tbFile) {
+  for (const [regex, handler] of ERR_MAP) {
+    const m = text.match(regex);
+    if (!m) continue;
+    const info = handler(...m);
+    // 如果错误本身没有行号/文件名，但 traceback 里有，则补上
+    if (!info.line && tbLine) info.line = tbLine;
+    if (!info.file && tbFile) info.file = tbFile;
+    return info;
+  }
+  return null;
+}
+
 function translateError(stderr) {
   if (!stderr) return null;
-  const lines = stderr.split('\n').filter(Boolean);
-  // 预提取 Python traceback 中的行号和文件名
-  let tbLine = null, tbFile = null;
   const tbMatch = stderr.match(/File\s+"([^"]+)",\s*line\s+(\d+)/);
-  if (tbMatch) { tbFile = tbMatch[1]; tbLine = tbMatch[2]; }
-  // 先整体匹配
-  for (const [regex, handler] of ERR_MAP) {
-    const m = stderr.match(regex);
-    if (m) {
-      const info = handler(...m);
-      // 如果错误本身没有行号，但 traceback 里有，则补上
-      if (!info.line && tbLine) info.line = tbLine;
-      if (!info.file && tbFile && tbFile !== '<stdin>' && tbFile !== '<string>') info.file = tbFile;
-      return info;
-    }
-  }
-  // 兜底：逐行匹配
-  for (const line of lines) {
-    for (const [regex, handler] of ERR_MAP) {
-      const m = line.match(regex);
-      if (m) {
-        const info = handler(...m);
-        if (!info.line && tbLine) info.line = tbLine;
-        if (!info.file && tbFile && tbFile !== '<stdin>' && tbFile !== '<string>') info.file = tbFile;
-        return info;
-      }
-    }
+  const tbLine = tbMatch ? tbMatch[2] : null;
+  const tbFile = tbMatch && tbMatch[1] !== '<stdin>' && tbMatch[1] !== '<string>' ? tbMatch[1] : null;
+  // 先整体匹配，再逐行兜底
+  const whole = matchError(stderr, tbLine, tbFile);
+  if (whole) return whole;
+  for (const line of stderr.split('\n').filter(Boolean)) {
+    const hit = matchError(line, tbLine, tbFile);
+    if (hit) return hit;
   }
   return null;
 }

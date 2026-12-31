@@ -570,7 +570,7 @@
   padding:0;
   border:1px solid var(--line);
   border-radius:var(--r-lg);
-  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(10,4,32,.5);
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(7,11,34,.8);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   overflow:hidden;
@@ -745,7 +745,7 @@
   flex-direction:column;
   border:1px solid var(--line);
   border-radius:var(--r-lg);
-  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),rgba(10,4,32,.5);
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(7,11,34,.8);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   overflow:hidden;
@@ -855,7 +855,7 @@
   padding:22px 24px;
   border:1px solid var(--line);
   border-radius:var(--r-md);
-  background:linear-gradient(120deg,rgba(255,79,208,.14),rgba(255,255,255,.03) 55%);
+  background:linear-gradient(120deg,rgba(255,79,208,.14),rgba(255,255,255,.03) 55%),rgba(7,11,34,.7);
   -webkit-backdrop-filter:blur(14px);
   backdrop-filter:blur(14px);
   overflow:hidden;
@@ -998,7 +998,7 @@ a.hintbar:hover::after{opacity:1}
   padding:16px;
   border:1px solid var(--line);
   border-radius:var(--r-md);
-  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),rgba(10,4,32,.5);
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.016)),rgba(7,11,34,.82);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
   overflow:hidden;
@@ -1068,7 +1068,7 @@ a.hintbar:hover::after{opacity:1}
   padding:0 18px;
   border:1px solid var(--line);
   border-radius:var(--r-md);
-  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.018)),rgba(7,11,34,.72);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
@@ -1147,7 +1147,14 @@ a.hintbar:hover::after{opacity:1}
 .hint{font:500 11px/1.6 var(--mono);color:var(--muted)}
 
 /* ---------- 关于 ---------- */
-.prose{max-width:66ch;margin-top:32px}
+.prose{max-width:66ch;margin-top:32px;position:relative;isolation:isolate}
+/* 长文压暗底：保证亮星与地平线后面的正文仍清晰 */
+.prose::before{
+  content:"";
+  position:absolute;left:-34px;right:-34px;top:-22px;bottom:-22px;
+  z-index:-1;pointer-events:none;
+  background:radial-gradient(74% 66% at 32% 42%,rgba(6,9,30,.58),rgba(6,9,30,.3) 56%,transparent 82%);
+}
 .prose p{
   margin-bottom:18px;
   font-family:var(--sans);
@@ -1390,7 +1397,7 @@ body.no-scroll{overflow:hidden}
   .card,.app-card,.repo-card,.pv,.hero-index,.stats{
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
-    background:rgba(16,11,44,.55);
+    background:rgba(9,13,37,.9);
   }
 }
 @media (prefers-reduced-motion:reduce){

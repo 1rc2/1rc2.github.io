@@ -6,8 +6,8 @@
 <title>芙伊 · FUYI — 技能库</title>
 <meta name="description" content="芙伊的中文智能体技能库：写代码与网页两类共 16 个技能，支持批量、分类、推荐与整技能打包下载。">
 <meta name="author" content="1rc2">
-<meta name="theme-color" content="#F2EEE2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#07041a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://1rc2.github.io/skills.html">
 <link rel="stylesheet" href="assets/site.css">
 <style>
@@ -15,8 +15,17 @@
    技能库
    ============================================================ */
 .head-actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-5)}
-.btn-rec{background:var(--accent-soft);color:var(--accent-ink);border-color:#D9C2B4}
-.btn-rec:hover{background:#E7D3C5;border-color:var(--accent)}
+.btn-rec{
+  background:rgba(139,92,246,.16);
+  color:var(--accent-ink);
+  border-color:rgba(160,140,255,.45);
+  box-shadow:0 0 24px -14px rgba(139,92,246,.9);
+}
+.btn-rec:hover{
+  background:rgba(139,92,246,.28);
+  border-color:var(--accent-2);
+  color:#fff;
+}
 @media (max-width:640px){
   .head-actions .btn{width:100%}
 }
@@ -36,8 +45,13 @@
   font-size:var(--t-sm);font-weight:600;color:var(--ink-2);
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease);
 }
-.fchip:hover{border-color:var(--ink)}
-.fchip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fchip:hover{border-color:var(--accent-2);color:#fff}
+.fchip.active{
+  background:var(--grad);
+  border-color:transparent;
+  color:var(--on-accent);
+  box-shadow:0 0 24px -10px rgba(139,92,246,.95);
+}
 .fchip .n{font:600 11px/1 var(--mono);opacity:.65;margin-left:6px}
 .search-box{
   position:relative;
@@ -72,7 +86,7 @@
   margin-bottom:var(--s-5);padding-bottom:var(--s-3);
   border-bottom:1px solid var(--line);
 }
-.cat-head h2{font-family:var(--serif);font-size:var(--t-h2);font-weight:700;letter-spacing:.01em;line-height:1.25}
+.cat-head h2{font-family:var(--display);font-size:var(--t-h2);font-weight:700;letter-spacing:-.005em;line-height:1.25}
 .cat-head .en{
   font:600 var(--t-micro)/1 var(--mono);
   letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
@@ -97,15 +111,30 @@
 }
 @media (min-width:780px){ .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .skill-card{
+  position:relative;
   display:flex;flex-direction:column;gap:var(--s-3);
   min-width:0;padding:var(--s-5);
-  background:var(--surface);
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
   border:1px solid var(--line);border-radius:var(--r-lg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:var(--shadow-1);
   transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease);
+  animation:skillIn .5s var(--ease) both;
 }
-.skill-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-2);transform:translateY(-2px)}
-.skill-card.is-picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-1)}
+.skill-card:nth-child(2){animation-delay:.05s}
+.skill-card:nth-child(3){animation-delay:.1s}
+.skill-card:nth-child(4){animation-delay:.15s}
+.skill-card:nth-child(5){animation-delay:.2s}
+@keyframes skillIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.skill-card:hover{
+  border-color:rgba(164,144,255,.55);
+  box-shadow:var(--shadow-2);
+  transform:translateY(-2px);
+}
+.skill-card.is-picked{
+  border-color:rgba(164,144,255,.8);
+  box-shadow:0 0 0 1px rgba(164,144,255,.5),0 0 40px -22px rgba(139,92,246,1);
+}
 .skill-head{display:flex;align-items:center;gap:var(--s-3)}
 
 /* 勾选：44×44 触控区，视觉方框 22px */
@@ -128,12 +157,14 @@
 .skill-tile{
   flex:none;width:44px;height:44px;
   display:grid;place-items:center;
-  border-radius:1px;
-  background:var(--ink);color:var(--paper);
-  font:700 1.125rem/1 var(--serif);
+  border-radius:13px;
+  background:linear-gradient(150deg,rgba(139,92,246,.95),rgba(79,125,255,.85));
+  color:#fff;
+  font:700 1.125rem/1 var(--display);
   text-transform:uppercase;
+  box-shadow:0 0 22px -8px rgba(139,92,246,.95),inset 0 1px 0 rgba(255,255,255,.35);
 }
-.skill-tile.web{background:var(--accent)}
+.skill-tile.web{background:linear-gradient(150deg,rgba(255,106,213,.9),rgba(139,92,246,.9))}
 .skill-id{flex:1;min-width:0}
 .skill-name{font:700 1rem/1.35 var(--mono);letter-spacing:-.01em;word-break:break-all}
 .skill-path{margin-top:2px;font:500 11.5px/1.5 var(--mono);color:var(--muted);word-break:break-all}
@@ -146,7 +177,13 @@
   white-space:nowrap;
 }
 .cat-pill.code{background:transparent;color:var(--muted)}
-.cat-pill.web{background:var(--accent-soft);border-color:#D9C2B4;color:var(--accent-ink)}
+.cat-pill.web{background:rgba(139,92,246,.16);border-color:rgba(160,140,255,.45);color:var(--accent-ink)}
+@media (max-width:520px){
+  .skill-head{flex-wrap:wrap;row-gap:10px}
+  .cat-pill{order:2;margin-left:auto}
+  .skill-id{order:3;flex:1 1 100%}
+  .skill-name{font-size:.95rem;word-break:normal;overflow-wrap:anywhere}
+}
 .skill-desc{flex:1;font-size:var(--t-sm);line-height:1.8;color:var(--ink-2)}
 .skill-meta{
   display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;
@@ -175,10 +212,11 @@
   gap:var(--s-2);
   max-width:calc(100% - 24px);
   padding:var(--s-2) var(--s-3);
-  background:var(--surface);
-  border:1px solid var(--line);
+  background:rgba(12,8,34,.82);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--line-strong);
   border-radius:var(--r-md);
-  box-shadow:0 18px 40px -22px rgba(20,22,27,.45);
+  box-shadow:0 22px 60px -28px rgba(0,0,0,.9),0 0 40px -24px rgba(139,92,246,.9);
 }
 .bulk-bar[hidden]{display:none}
 .bulk-bar .bb-txt{font-size:var(--t-xs);color:var(--ink-2);white-space:nowrap}
@@ -190,23 +228,26 @@
   transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
 }
 .bulk-bar button:hover{background:var(--line-2);color:var(--ink)}
-.bulk-bar .bb-primary{background:var(--accent);color:#fff}
-.bulk-bar .bb-primary:hover{background:var(--accent-ink);color:#fff}
+.bulk-bar .bb-primary{background:var(--grad);color:var(--on-accent);box-shadow:0 0 24px -10px rgba(139,92,246,.95)}
+.bulk-bar .bb-primary:hover{background:var(--grad);color:#fff;filter:brightness(1.12)}
 @media (min-width:900px){ .bulk-bar{bottom:24px} }
 
 /* 打包进度 */
 .pm{
   position:fixed;inset:0;z-index:120;
   display:grid;place-items:center;padding:var(--s-5);
-  background:rgba(20,22,27,.55);
+  background:rgba(4,2,14,.66);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
 }
 .pm[hidden]{display:none}
 .pm-card{
   width:min(440px,100%);
   padding:var(--s-6);
-  background:var(--surface);
+  background:rgba(12,8,34,.94);
+  border:1px solid var(--line-strong);
   border-radius:var(--r-lg);
-  box-shadow:0 30px 70px -30px rgba(0,0,0,.6);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 60px -30px rgba(139,92,246,.9);
 }
 .pm-spin{
   width:36px;height:36px;margin-bottom:var(--s-4);
@@ -217,7 +258,7 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 .pm-card h3{font-size:1.125rem;font-weight:700;letter-spacing:-.01em}
 .pm-bar{height:8px;margin:var(--s-4) 0 var(--s-3);border-radius:99px;background:var(--surface-2);overflow:hidden}
-.pm-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+.pm-bar i{display:block;height:100%;width:0;background:var(--grad);box-shadow:0 0 12px rgba(139,92,246,.9);transition:width .2s linear}
 .pm-text{
   max-height:80px;overflow:auto;
   font:500 var(--t-micro)/1.7 var(--mono);color:var(--muted);word-break:break-all;
@@ -231,12 +272,15 @@
 </head>
 <body>
 
+<div class="starfield" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <a class="skip" href="#main">跳到正文</a>
 
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="index.html" aria-label="返回芙伊首页">
-      <i class="seal" aria-hidden="true">芙</i><b>芙伊</b><span>FUYI</span>
+      <i class="orb" aria-hidden="true"></i><b>芙伊</b><span>FUYI</span>
     </a>
     <nav class="topnav" aria-label="主导航">
       <a href="index.html#home">首页</a>

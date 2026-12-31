@@ -6,8 +6,8 @@
 <title>芙伊 · FUYI — 作品与页面</title>
 <meta name="description" content="芙伊的个人站点。前端、安卓与命令行工具的合集：在线代码编辑器、密码学演示、SM4 加密工具。">
 <meta name="author" content="1rc2">
-<meta name="theme-color" content="#F2EEE2">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#07041a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://1rc2.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="芙伊 · FUYI — 作品与页面">
@@ -18,12 +18,16 @@
 </head>
 <body>
 
+<div class="starfield" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas class="sparks" id="flow" aria-hidden="true"></canvas>
+
 <a class="skip" href="#main">跳到正文</a>
 
 <header class="topbar" id="masthead">
   <div class="topbar-in">
     <a class="brand" href="#home" data-nav="home" aria-label="芙伊 FUYI 首页">
-      <i class="seal" aria-hidden="true">芙</i><b>芙伊</b><span>FUYI</span>
+      <i class="orb" aria-hidden="true"></i><b>芙伊</b><span>FUYI</span>
     </a>
     <nav class="topnav" aria-label="主导航">
       <button data-nav="home" class="active">首页</button>
@@ -51,13 +55,13 @@
     <div class="wrap">
       <header class="hero">
         <div class="hero-top">
-          <span>FUYI · ARCHIVE</span>
-          <span>个人作品档案 · 二〇二六</span>
+          <span>SYSTEM ONLINE</span>
+          <span>FUYI · 星海档案 · 2026.12</span>
         </div>
-        <span class="spine" aria-hidden="true">芙伊 · 作品与页面 · 武汉</span>
+        <span class="arc" aria-hidden="true"></span>
         <div class="hero-copy">
           <p class="kicker">个人开发 · 武汉</p>
-          <h1 class="display">把想法，跑起来<span class="stop">。</span></h1>
+          <h1 class="display">把想法，跑起来<span class="cursor" aria-hidden="true"></span></h1>
           <p class="lead">从前端页面到安卓应用，再到命令行工具，我在持续搭建属于自己的产品系统。</p>
           <p class="lead">这里记录正在运行的项目、页面状态和还没做完的实验。</p>
           <div class="tag-row">
@@ -564,7 +568,8 @@
   }
 
   /* ==========================================================
-     首屏球体簇：玻璃气泡随相位缓慢漂移
+     星尘画布：像素碎屑缓慢上浮 + 偶发流星
+     只做点缀，粒子数按视口面积收敛，移动端优先流畅
      ========================================================== */
   function initFlow(){
     const cv = $("#flow");
@@ -572,97 +577,111 @@
     const ctx = cv.getContext("2d");
     if(!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 1, h = 1, raf = 0, t = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    let w = 1, h = 1, raf = 0, t = 0, last = 0;
 
-    function resize(){
-      const r = cv.getBoundingClientRect();
-      w = Math.max(1, Math.round(r.width));
-      h = Math.max(1, Math.round(r.height));
-      cv.width = Math.round(w * dpr);
-      cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    /* 球体布局：x/y 为相对舞台比例，r 为相对高度比例，t 为漂移相位 */
-    const BALLS = [
-      { x:.60, y:.50, r:.170, t:0.0 },
-      { x:.81, y:.36, r:.115, t:1.1 },
-      { x:.50, y:.67, r:.105, t:2.0 },
-      { x:.74, y:.68, r:.085, t:.6  },
-      { x:.58, y:.30, r:.070, t:1.6 },
-      { x:.92, y:.55, r:.075, t:2.6 },
-      { x:.68, y:.50, r:.055, t:3.1 },
-      { x:.40, y:.40, r:.050, t:3.8 }
-    ];
-    const LINKS = [[0,1],[0,2],[0,3],[0,4],[1,5],[2,3],[3,6],[4,7]];
-
-    function paint(tt){
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * .66, cy = h * .52;
-
-      /* 两道倾斜轨道椭圆 */
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-.28);
-      [.42, .30].forEach((k, i) => {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, w * k, h * k * .62, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(120,128,214," + (0.14 - i * .04) + ")";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-      ctx.restore();
-
-      /* 节点连线 */
-      LINKS.forEach(([a, b]) => {
-        const A = BALLS[a], B = BALLS[b];
-        const ax = A.x * w + Math.sin(tt * .5 + A.t) * 6;
-        const ay = A.y * h + Math.cos(tt * .4 + A.t) * 5;
-        const bx = B.x * w + Math.sin(tt * .5 + B.t) * 6;
-        const by = B.y * h + Math.cos(tt * .4 + B.t) * 5;
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(bx, by);
-        ctx.strokeStyle = "rgba(120,128,214,.22)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      });
-
-      /* 玻璃球体：左上高光 + 半透明蓝紫本体 */
-      BALLS.forEach(p => {
-        const bx = p.x * w + Math.sin(tt * .5 + p.t) * 6;
-        const by = p.y * h + Math.cos(tt * .4 + p.t) * 5;
-        const br = p.r * h;
-        const g = ctx.createRadialGradient(bx - br * .34, by - br * .34, br * .08, bx, by, br);
-        g.addColorStop(0, "rgba(255,255,255,.85)");
-        g.addColorStop(.32, "rgba(150,158,236,.42)");
-        g.addColorStop(.72, "rgba(104,112,214,.26)");
-        g.addColorStop(1, "rgba(96,104,210,.10)");
-        ctx.beginPath();
-        ctx.arc(bx, by, br, 0, Math.PI * 2);
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(bx, by, br, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255,255,255,.35)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(bx - br * .34, by - br * .34, br * .16, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255,.55)";
-        ctx.fill();
-      });
-    }
+    const PALETTE = ["rgba(198,190,255,", "rgba(160,190,255,", "rgba(255,198,242,", "rgba(190,255,250,"];
+    let dust = [], meteors = [], nextMeteor = 0;
 
     function still(){
       return document.documentElement.classList.contains("no-motion")
         || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
-    function loop(){
-      t += 0.0055;
-      paint(t);
+    function count(){
+      return Math.round(Math.min(72, Math.max(22, (w * h) / 24000)));
+    }
+
+    function seed(){
+      dust = Array.from({length: count()}, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        s: Math.random() < .74 ? 1 : 2,
+        v: .05 + Math.random() * .2,
+        a: .22 + Math.random() * .55,
+        ph: Math.random() * Math.PI * 2,
+        c: PALETTE[(Math.random() * PALETTE.length) | 0]
+      }));
+      meteors = [];
+      nextMeteor = 1.4 + Math.random() * 4;
+    }
+
+    function resize(){
+      w = Math.max(1, Math.round(window.innerWidth));
+      h = Math.max(1, Math.round(window.innerHeight));
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    }
+
+    function spawnMeteor(){
+      const fromLeft = Math.random() < .6;
+      const len = 110 + Math.random() * 170;
+      meteors.push({
+        x: fromLeft ? len * .1 : w * (.35 + Math.random() * .6),
+        y: fromLeft ? h * (.06 + Math.random() * .42) : -30,
+        len: len,
+        sp: 3.2 + Math.random() * 2.8,
+        life: 0,
+        max: 90 + Math.random() * 40
+      });
+    }
+
+    function paint(dt, animate){
+      ctx.clearRect(0, 0, w, h);
+
+      /* 星尘：像素方块，缓慢上浮并轻微闪烁 */
+      dust.forEach(p => {
+        if(animate){
+          p.y -= p.v;
+          p.x += p.v * .24;
+          if(p.y < -4){ p.y = h + 4; p.x = Math.random() * w; }
+          if(p.x > w + 4) p.x = -4;
+        }
+        const tw = animate ? (.55 + .45 * Math.sin(t * 1.5 + p.ph)) : .82;
+        ctx.fillStyle = p.c + (p.a * tw).toFixed(3) + ")";
+        ctx.fillRect(p.x, p.y, p.s, p.s);
+      });
+
+      if(!animate) return;
+
+      /* 流星：细长渐变尾迹 */
+      nextMeteor -= dt;
+      if(nextMeteor <= 0 && meteors.length < 3){
+        spawnMeteor();
+        nextMeteor = 2.8 + Math.random() * 5.5;
+      }
+      meteors = meteors.filter(m => {
+        m.x += m.sp;
+        m.y += m.sp * .52;
+        m.life += 1;
+        if(m.life > m.max || m.x > w + 220 || m.y > h + 220) return false;
+        const k = Math.min(1, m.life / 22) * Math.max(0, 1 - m.life / m.max);
+        const tx = m.x - m.len * .62;
+        const ty = m.y - m.len * .32;
+        const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, "rgba(255,255,255," + (.85 * k).toFixed(3) + ")");
+        g.addColorStop(.45, "rgba(198,176,255," + (.45 * k).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(139,92,246,0)");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255," + (.9 * k).toFixed(3) + ")";
+        ctx.fillRect(m.x - 1, m.y - 1, 2.4, 2.4);
+        return true;
+      });
+    }
+
+    function loop(now){
+      const dt = Math.min(.05, ((now - last) / 1000) || .016);
+      last = now;
+      t += dt;
+      paint(dt, true);
       raf = requestAnimationFrame(loop);
     }
 
@@ -670,30 +689,21 @@
       cancelAnimationFrame(raf);
       raf = 0;
       resize();
-      if(still()){ paint(1.2); return; }
-      loop();
+      if(still()){ paint(0, false); return; }
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
     }
 
     let rt = 0;
     window.addEventListener("resize", () => {
       clearTimeout(rt);
-      rt = setTimeout(start, 160);
+      rt = setTimeout(start, 180);
     }, { passive:true });
 
     document.addEventListener("visibilitychange", () => {
       if(document.hidden){ cancelAnimationFrame(raf); raf = 0; }
-      else if(!still()){ cancelAnimationFrame(raf); raf = 0; loop(); }
+      else if(!still()){ cancelAnimationFrame(raf); raf = 0; last = performance.now(); raf = requestAnimationFrame(loop); }
     });
-
-    if("ResizeObserver" in window){
-      new ResizeObserver(() => {
-        const r = cv.getBoundingClientRect();
-        if(Math.round(r.width) !== w || Math.round(r.height) !== h){
-          resize();
-          if(still()) paint(1.2);
-        }
-      }).observe(cv);
-    }
 
     cv.__restart = start;
     start();
@@ -1186,6 +1196,26 @@
     });
   }
   setTimeout(() => $$(".reveal.will").forEach(el => el.classList.add("in")), 2500);
+
+  /* ==========================================================
+     指针光斑：卡片泛光跟着指针走
+     ========================================================== */
+  let glowRaf = 0, glowNode = null, glowX = 0, glowY = 0;
+  document.addEventListener("pointermove", e => {
+    const node = e.target.closest(".card,.repo-card,.app-card,a.hintbar");
+    if(!node) return;
+    glowNode = node;
+    glowX = e.clientX;
+    glowY = e.clientY;
+    if(glowRaf) return;
+    glowRaf = requestAnimationFrame(() => {
+      glowRaf = 0;
+      if(!glowNode) return;
+      const r = glowNode.getBoundingClientRect();
+      glowNode.style.setProperty("--mx", (glowX - r.left) + "px");
+      glowNode.style.setProperty("--my", (glowY - r.top) + "px");
+    });
+  }, { passive:true });
 
   /* ==========================================================
      启动
